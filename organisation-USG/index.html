@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173f35">
+  <title>Centre documentaire</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Accueil">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span>Centre documentaire</span>
+      </a>
+    </header>
+
+    <section class="carousel-section" aria-labelledby="carousel-title">
+      <div class="section-heading">
+        <img class="association-logo" src="../structureglobale/logo-association.png" alt="Logo USG Musculation Gravelines">
+        <p class="eyebrow">Espace ressources</p>
+        <h1 id="carousel-title">Accéder aux documents</h1>
+      </div>
+
+      <div class="carousel" role="region" aria-roledescription="carrousel" aria-label="Catégories de documents">
+        <button class="carousel-arrow carousel-arrow--previous" type="button" aria-label="Catégorie précédente">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+        </button>
+
+        <div class="carousel-viewport">
+          <div class="carousel-track" aria-live="polite">
+            <a class="category-card category-card--planning" href="#plannings" data-category="Plannings" data-open-submenu="planning" aria-controls="planning-submenu" aria-expanded="false">
+              <span class="card-number">01</span>
+              <span class="planning-illustration" aria-hidden="true">
+                <svg viewBox="0 0 180 120">
+                  <rect x="18" y="16" width="144" height="88" rx="10" fill="#fff" stroke="#173f35" stroke-width="3"/>
+                  <path d="M18 42h144" fill="none" stroke="#173f35" stroke-width="3"/>
+                  <path d="M46 8v18M134 8v18" fill="none" stroke="#173f35" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M38 42v62M76 42v62M114 42v62M18 62h144M18 82h144" fill="none" stroke="#b8c9bf" stroke-width="2"/>
+                  <rect x="50" y="47" width="20" height="10" rx="3" fill="#e8b44a"/>
+                  <rect x="88" y="67" width="20" height="10" rx="3" fill="#89a9bd"/>
+                  <rect x="126" y="87" width="20" height="10" rx="3" fill="#d78a72"/>
+                  <circle cx="133" cy="84" r="27" fill="#173f35" stroke="#fff" stroke-width="5"/>
+                  <circle cx="133" cy="84" r="16" fill="#fff"/>
+                  <path d="M133 73v12l8 5" fill="none" stroke="#173f35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="133" cy="84" r="3" fill="#173f35"/>
+                </svg>
+              </span>
+              <span class="card-content">
+                <span class="card-label">Plannings</span>
+                <span class="card-description">Horaires, équipes et événements</span>
+              </span>
+              <span class="card-action" aria-hidden="true">→</span>
+            </a>
+
+            <a class="category-card category-card--members" href="#docs-adherents" data-category="Docs adhérents" data-open-submenu="adherents" aria-controls="adherents-submenu" aria-expanded="false">
+              <span class="card-number">02</span>
+              <span class="member-illustration" aria-hidden="true">
+                <svg viewBox="0 0 220 190">
+                  <ellipse cx="110" cy="174" rx="78" ry="11" fill="#173f35" opacity=".12"/>
+                  <circle cx="110" cy="43" r="24" fill="#d69c77"/>
+                  <path d="M89 40c2-20 14-29 28-29 16 0 26 10 27 29-13-8-42-8-55 0z" fill="#26352f"/>
+                  <circle cx="101" cy="43" r="3" fill="#17201d"/>
+                  <circle cx="119" cy="43" r="3" fill="#17201d"/>
+                  <path d="M102 54c5 4 11 4 16 0" fill="none" stroke="#17201d" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M93 68c10-8 24-8 34 0l24 38-20 14-21-20-21 20-20-14z" fill="#e9b34b"/>
+                  <path d="M110 100v58" fill="none" stroke="#17201d" stroke-width="4"/>
+                  <path d="M89 120c-13 11-24 16-39 13M131 120c13 11 24 16 39 13" fill="none" stroke="#d69c77" stroke-width="14" stroke-linecap="round"/>
+                  <path d="M49 133l-17-8M171 133l17-8" fill="none" stroke="#17201d" stroke-width="7" stroke-linecap="round"/>
+                  <rect x="22" y="119" width="20" height="22" rx="5" fill="#17201d"/>
+                  <rect x="178" y="119" width="20" height="22" rx="5" fill="#17201d"/>
+                  <path d="M93 158c-11 6-18 14-20 22M127 158c11 6 18 14 20 22" fill="none" stroke="#26352f" stroke-width="13" stroke-linecap="round"/>
+                  <rect x="60" y="176" width="38" height="9" rx="4" fill="#26352f"/>
+                  <rect x="122" y="176" width="38" height="9" rx="4" fill="#26352f"/>
+                  <path d="M98 69h24l13 31H85z" fill="#d9e4dc" stroke="#173f35" stroke-width="3"/>
+                  <path d="M110 94v49" fill="none" stroke="#173f35" stroke-width="3"/>
+                  <path d="M94 91c9 7 23 7 32 0" fill="none" stroke="#173f35" stroke-width="3"/>
+                </svg>
+              </span>
+              <span class="card-content">
+                <span class="card-label">Docs adhérents</span>
+                <span class="card-description">Ressources et formulaires membres</span>
+              </span>
+              <span class="card-action" aria-hidden="true">→</span>
+            </a>
+
+            <a class="category-card category-card--coaches" href="#docs-coachs" data-category="Docs Coachs" data-open-submenu="coaches" aria-controls="coaches-submenu" aria-expanded="false">
+              <span class="card-number">03</span>
+              <span class="coach-illustration" aria-hidden="true">
+                <svg viewBox="0 0 220 190">
+                  <defs>
+                    <linearGradient id="coach-shirt" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#173f35"/>
+                      <stop offset="1" stop-color="#315e52"/>
+                    </linearGradient>
+                  </defs>
+                  <ellipse cx="110" cy="174" rx="82" ry="12" fill="#173f35" opacity=".12"/>
+                  <circle cx="110" cy="48" r="25" fill="#e7c0a2"/>
+                  <path d="M86 43c2-21 14-31 28-31 17 0 28 11 29 30-9-7-18-10-29-10-11 0-20 4-28 11z" fill="#4a342c"/>
+                  <path d="M94 63c4 11 28 11 32 0v-8H94z" fill="#e7c0a2"/>
+                  <path d="M66 158c2-43 17-76 44-76 28 0 43 33 44 76z" fill="url(#coach-shirt)"/>
+                  <path d="M110 82v76" fill="none" stroke="#87a99c" stroke-width="3"/>
+                  <path d="M67 124c-15-2-27-10-35-23" fill="none" stroke="#e7c0a2" stroke-width="14" stroke-linecap="round"/>
+                  <path d="M153 124c15-2 27-10 35-23" fill="none" stroke="#e7c0a2" stroke-width="14" stroke-linecap="round"/>
+                  <path d="M31 101l-13-10M189 101l13-10" fill="none" stroke="#17201d" stroke-width="7" stroke-linecap="round"/>
+                  <rect x="9" y="84" width="17" height="25" rx="5" fill="#17201d"/>
+                  <rect x="194" y="84" width="17" height="25" rx="5" fill="#17201d"/>
+                  <path d="M67 158h86" fill="none" stroke="#173f35" stroke-width="10" stroke-linecap="round"/>
+                  <rect x="77" y="104" width="66" height="48" rx="5" fill="#f7f8f5" stroke="#173f35" stroke-width="3" transform="rotate(-4 110 128)"/>
+                  <path d="M91 119h38M91 133h29M91 141h34" fill="none" stroke="#89a9bd" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="101" cy="38" r="4" fill="#17201d"/>
+                  <circle cx="119" cy="38" r="4" fill="#17201d"/>
+                  <path d="M101 51c6 5 13 5 19 0" fill="none" stroke="#17201d" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M128 69c12 0 18 7 18 16" fill="none" stroke="#17201d" stroke-width="3"/>
+                  <circle cx="146" cy="87" r="8" fill="#e8b44a" stroke="#173f35" stroke-width="3"/>
+                </svg>
+              </span>
+              <span class="card-content">
+                <span class="card-label">Docs Coachs</span>
+                <span class="card-description">Supports pédagogiques et outils</span>
+              </span>
+              <span class="card-action" aria-hidden="true">→</span>
+            </a>
+
+            <a class="category-card category-card--procedures" href="#procedures" data-category="Procédures" data-open-submenu="procedures" aria-controls="procedures-submenu" aria-expanded="false">
+              <span class="card-number">04</span>
+              <span class="procedures-illustration" aria-hidden="true">
+                <svg viewBox="0 0 220 190">
+                  <ellipse cx="110" cy="174" rx="82" ry="11" fill="#173f35" opacity=".12"/>
+                  <path d="M48 48h124a10 10 0 0 1 10 10v92H38V58a10 10 0 0 1 10-10z" fill="#fff" stroke="#173f35" stroke-width="3"/>
+                  <path d="M38 69h144" fill="none" stroke="#173f35" stroke-width="3"/>
+                  <path d="M38 58h144" fill="none" stroke="#d78a72" stroke-width="10"/>
+                  <rect x="60" y="88" width="100" height="62" rx="6" fill="#f7f8f5" stroke="#173f35" stroke-width="3"/>
+                  <circle cx="77" cy="108" r="7" fill="#e8b44a"/>
+                  <path d="M74 108l2 2 4-5" fill="none" stroke="#173f35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="77" cy="128" r="7" fill="#89a9bd"/>
+                  <path d="M74 128l2 2 4-5" fill="none" stroke="#173f35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M91 108h54M91 128h54" fill="none" stroke="#173f35" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="160" cy="142" r="27" fill="#173f35" stroke="#fff" stroke-width="5"/>
+                  <path d="M149 142l8 8 15-18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M62 91l-18-18M158 91l18-18" fill="none" stroke="#173f35" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="44" cy="73" r="8" fill="#d78a72" stroke="#173f35" stroke-width="3"/>
+                  <circle cx="176" cy="73" r="8" fill="#89a9bd" stroke="#173f35" stroke-width="3"/>
+                </svg>
+              </span>
+              <span class="card-content">
+                <span class="card-label">Procédures</span>
+                <span class="card-description">Guides, règles et processus</span>
+              </span>
+              <span class="card-action" aria-hidden="true">→</span>
+            </a>
+
+            <a class="category-card category-card--log" href="#main-courante" data-category="Main courante">
+              <span class="card-number">05</span>
+              <span class="log-illustration" aria-hidden="true">
+                <svg viewBox="0 0 220 190">
+                  <ellipse cx="110" cy="174" rx="82" ry="11" fill="#173f35" opacity=".12"/>
+                  <rect x="34" y="36" width="152" height="122" rx="8" fill="#fff" stroke="#173f35" stroke-width="3"/>
+                  <path d="M110 36v122" fill="none" stroke="#173f35" stroke-width="3"/>
+                  <path d="M34 58h152M34 82h76M34 106h76M34 130h76" fill="none" stroke="#9fab91" stroke-width="2"/>
+                  <path d="M110 58h76M110 82h76M110 106h76M110 130h76" fill="none" stroke="#9fab91" stroke-width="2"/>
+                  <circle cx="48" cy="70" r="5" fill="#d78a72"/>
+                  <path d="M58 70h34" fill="none" stroke="#173f35" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="124" cy="94" r="5" fill="#e8b44a"/>
+                  <path d="M134 94h34" fill="none" stroke="#173f35" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="48" cy="118" r="5" fill="#89a9bd"/>
+                  <path d="M58 118h34" fill="none" stroke="#173f35" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="124" cy="142" r="5" fill="#173f35"/>
+                  <path d="M134 142h34" fill="none" stroke="#173f35" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M47 52h20M123 52h20M47 76h20M123 76h20M47 100h20M123 100h20M47 124h20M123 124h20" fill="none" stroke="#d6d7bd" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="166" cy="48" r="25" fill="#d78a72" stroke="#fff" stroke-width="5"/>
+                  <path d="M166 38v11l7 5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M47 158c23 8 103 8 126 0" fill="none" stroke="#173f35" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="card-content">
+                <span class="card-label">Main courante</span>
+                <span class="card-description">Suivi des événements et informations</span>
+              </span>
+              <span class="card-action" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <button class="carousel-arrow carousel-arrow--next" type="button" aria-label="Catégorie suivante">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+        </button>
+      </div>
+
+      <div class="carousel-footer">
+        <div class="carousel-status" aria-live="polite">
+          <strong class="carousel-current">01</strong>
+          <span>/ 05</span>
+        </div>
+        <div class="carousel-dots" role="tablist" aria-label="Choisir une catégorie">
+          <button class="carousel-dot is-active" type="button" role="tab" aria-label="Afficher Plannings" aria-selected="true" data-slide="0"></button>
+          <button class="carousel-dot" type="button" role="tab" aria-label="Afficher Docs adhérents" aria-selected="false" data-slide="1"></button>
+          <button class="carousel-dot" type="button" role="tab" aria-label="Afficher Docs Coachs" aria-selected="false" data-slide="2"></button>
+          <button class="carousel-dot" type="button" role="tab" aria-label="Afficher Procédures" aria-selected="false" data-slide="3"></button>
+          <button class="carousel-dot" type="button" role="tab" aria-label="Afficher Main courante" aria-selected="false" data-slide="4"></button>
+        </div>
+      </div>
+
+      <div class="category-submenu planning-submenu" id="planning-submenu" data-submenu-panel="planning" aria-hidden="true">
+        <div class="submenu-heading">
+          <button class="submenu-back" type="button" aria-label="Retour aux sections">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+            <span>Retour</span>
+          </button>
+          <div>
+            <p class="eyebrow">Plannings</p>
+            <h2>Choisir un planning</h2>
+          </div>
+        </div>
+
+        <div class="submenu-carousel" role="region" aria-roledescription="carrousel" aria-label="Options de planning">
+          <button class="carousel-arrow submenu-arrow submenu-arrow--previous" type="button" aria-label="Option précédente">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+          </button>
+
+          <div class="carousel-viewport">
+            <div class="carousel-track submenu-track" aria-live="polite">
+              <a class="category-card category-card--planning submenu-card" href="#planning-excel" data-category="Planning Excel">
+                <span class="card-number">01</span>
+                <span class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18M9 15h12M9 12h12"/></svg>
+                </span>
+                <span class="card-content">
+                  <span class="card-label">Planning Excel</span>
+                  <span class="card-description">Consulter ou télécharger le planning source</span>
+                </span>
+                <span class="card-action" aria-hidden="true">→</span>
+              </a>
+
+              <a class="category-card category-card--planning submenu-card" href="../planning-coach/" target="_blank" rel="noopener noreferrer" data-category="Planning Validé">
+                <span class="card-number">02</span>
+                <span class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="16" rx="2"/>
+                    <path d="M7 3v4M17 3v4M3 10h18"/>
+                    <circle cx="17" cy="16" r="4"/>
+                    <path d="M17 14v2l1.5 1"/>
+                  </svg>
+                </span>
+                <span class="card-content">
+                  <span class="card-label">Planning Validé</span>
+                  <span class="card-description">Consulter la version approuvée</span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <button class="carousel-arrow submenu-arrow submenu-arrow--next" type="button" aria-label="Option suivante">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+          </button>
+        </div>
+
+        <div class="carousel-footer submenu-footer">
+          <div class="carousel-status"><strong class="submenu-current">01</strong><span>/ <span class="submenu-total">02</span></span></div>
+          <div class="carousel-dots submenu-dots" role="tablist" aria-label="Choisir une option">
+            <button class="carousel-dot is-active" type="button" role="tab" aria-label="Afficher Planning Excel" aria-selected="true" data-slide="0"></button>
+            <button class="carousel-dot" type="button" role="tab" aria-label="Afficher Planning Validé" aria-selected="false" data-slide="1"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="category-submenu" id="adherents-submenu" data-submenu-panel="adherents" aria-hidden="true">
+        <div class="submenu-heading">
+          <button class="submenu-back" type="button" aria-label="Retour aux sections">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+            <span>Retour</span>
+          </button>
+          <div>
+            <p class="eyebrow">Docs adhérents</p>
+            <h2>Documents des adhérents</h2>
+          </div>
+        </div>
+
+        <div class="submenu-carousel" role="region" aria-roledescription="carrousel" aria-label="Documents des adhérents">
+          <button class="carousel-arrow submenu-arrow submenu-arrow--previous" type="button" aria-label="Document précédent">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+          </button>
+
+          <div class="carousel-viewport">
+            <div class="carousel-track submenu-track" aria-live="polite">
+              <a class="category-card category-card--members submenu-card" href="Adherents/cerfa_15699-01%20-%20Copie.pdf" data-category="CERFA 15699-01">
+                <span class="card-number">01</span>
+                <span class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></svg>
+                </span>
+                <span class="card-content">
+                  <span class="card-label">CERFA 15699-01</span>
+                  <span class="card-description">Ouvrir le document PDF</span>
+                </span>
+                <span class="card-action" aria-hidden="true">→</span>
+              </a>
+
+              <a class="category-card category-card--members submenu-card" href="Adherents/inscription%202026-2027.pdf" data-category="Inscription 2026-2027">
+                <span class="card-number">02</span>
+                <span class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></svg>
+                </span>
+                <span class="card-content">
+                  <span class="card-label">Inscription</span>
+                  <span class="card-description">Formulaire pour la saison 2026–2027</span>
+                </span>
+                <span class="card-action" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <button class="carousel-arrow submenu-arrow submenu-arrow--next" type="button" aria-label="Document suivant">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+          </button>
+        </div>
+
+        <div class="carousel-footer submenu-footer">
+          <div class="carousel-status"><strong class="submenu-current">01</strong><span>/ <span class="submenu-total">02</span></span></div>
+          <div class="carousel-dots submenu-dots" role="tablist" aria-label="Choisir un document adhérent">
+            <button class="carousel-dot is-active" type="button" role="tab" aria-label="Afficher CERFA 15699-01" aria-selected="true" data-slide="0"></button>
+            <button class="carousel-dot" type="button" role="tab" aria-label="Afficher le formulaire d’inscription 2026-2027" aria-selected="false" data-slide="1"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="category-submenu" id="coaches-submenu" data-submenu-panel="coaches" aria-hidden="true">
+        <div class="submenu-heading">
+          <button class="submenu-back" type="button" aria-label="Retour aux sections">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+            <span>Retour</span>
+          </button>
+          <div>
+            <p class="eyebrow">Docs Coachs</p>
+            <h2>Documents des coachs</h2>
+          </div>
+        </div>
+
+        <div class="submenu-carousel" role="region" aria-roledescription="carrousel" aria-label="Documents des coachs">
+          <button class="carousel-arrow submenu-arrow submenu-arrow--previous" type="button" aria-label="Document précédent">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+          </button>
+
+          <div class="carousel-viewport">
+            <div class="carousel-track submenu-track" aria-live="polite">
+              <a class="category-card category-card--coaches submenu-card" href="Coachs/fiche%20absence.pdf" data-category="Fiche d’absence">
+                <span class="card-number">01</span>
+                <span class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></svg>
+                </span>
+                <span class="card-content">
+                  <span class="card-label">Fiche d’absence</span>
+                  <span class="card-description">PDF à télécharger</span>
+                </span>
+                <span class="card-action" aria-hidden="true">→</span>
+              </a>
+
+              <a class="category-card category-card--coaches submenu-card" href="Coachs/fiche%20cong%C3%A9%202026-2027.pdf" data-category="Fiche de congé 2026-2027">
+                <span class="card-number">02</span>
+                <span class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></svg>
+                </span>
+                <span class="card-content">
+                  <span class="card-label">Fiche de congé</span>
+                  <span class="card-description">Pour la saison 2026–2027</span>
+                </span>
+                <span class="card-action" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <button class="carousel-arrow submenu-arrow submenu-arrow--next" type="button" aria-label="Document suivant">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+          </button>
+        </div>
+
+        <div class="carousel-footer submenu-footer">
+          <div class="carousel-status"><strong class="submenu-current">01</strong><span>/ <span class="submenu-total">02</span></span></div>
+          <div class="carousel-dots submenu-dots" role="tablist" aria-label="Choisir un document coach">
+            <button class="carousel-dot is-active" type="button" role="tab" aria-label="Afficher la fiche d’absence" aria-selected="true" data-slide="0"></button>
+            <button class="carousel-dot" type="button" role="tab" aria-label="Afficher la fiche de congé 2026-2027" aria-selected="false" data-slide="1"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="category-submenu" id="procedures-submenu" data-submenu-panel="procedures" aria-hidden="true">
+        <div class="submenu-heading">
+          <button class="submenu-back" type="button" aria-label="Retour aux sections">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+            <span>Retour</span>
+          </button>
+          <div>
+            <p class="eyebrow">Procédures</p>
+            <h2>Documents des procédures</h2>
+          </div>
+        </div>
+
+        <div class="submenu-carousel" role="region" aria-roledescription="carrousel" aria-label="Documents des procédures">
+          <button class="carousel-arrow submenu-arrow submenu-arrow--previous" type="button" aria-label="Document précédent">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+          </button>
+
+          <div class="carousel-viewport">
+            <div class="carousel-track submenu-track" aria-live="polite">
+              <a class="category-card category-card--procedures submenu-card" href="Notes%20internes/Proc%C3%A9dure%20logique%20pour%20achat.pdf" data-category="Procédure logique pour achat">
+                <span class="card-number">01</span>
+                <span class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></svg>
+                </span>
+                <span class="card-content">
+                  <span class="card-label">Procédure d’achat</span>
+                  <span class="card-description">Procédure logique pour achat (PDF)</span>
+                </span>
+                <span class="card-action" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <button class="carousel-arrow submenu-arrow submenu-arrow--next" type="button" aria-label="Document suivant">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+          </button>
+        </div>
+
+        <div class="carousel-footer submenu-footer">
+          <div class="carousel-status"><strong class="submenu-current">01</strong><span>/ <span class="submenu-total">01</span></span></div>
+          <div class="carousel-dots submenu-dots" role="tablist" aria-label="Choisir une procédure">
+            <button class="carousel-dot is-active" type="button" role="tab" aria-label="Afficher la procédure d’achat" aria-selected="true" data-slide="0"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
