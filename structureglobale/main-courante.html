@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c8102e">
+  <title>Main courante — Espace MUSCU</title>
+  <style>
+    :root {
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: #17283b;
+      background: #090909;
+      --navy: #122a43;
+      --blue: #1769aa;
+      --line: #dce4ec;
+      --muted: #64748b;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      position: relative;
+      isolation: isolate;
+      min-height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #c8102e 0%, #090909 100%);
+    }
+
+    body::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: url("logo-association.png") center / min(148.72vw, 1386px) no-repeat;
+      content: "";
+      opacity: .16;
+      pointer-events: none;
+    }
+
+    .topbar {
+      display: flex;
+      min-height: 68px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px clamp(18px, 5vw, 64px);
+      background: var(--navy);
+      color: white;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 750; }
+    .brand img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
+    .back-link { color: white; }
+
+    .page-layout {
+      display: grid;
+      width: min(1040px, calc(100% - 32px));
+      grid-template-columns: 220px minmax(0, 760px);
+      justify-content: center;
+      gap: 24px;
+      margin: 40px auto;
+      align-items: start;
+    }
+
+    main {
+      min-width: 0;
+      padding: clamp(22px, 5vw, 38px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 12px 32px #18334c12;
+    }
+
+    .page-sidebar {
+      position: sticky;
+      top: 24px;
+      display: grid;
+      gap: 8px;
+      padding: 14px;
+      border: 1px solid #ffffff55;
+      border-radius: 12px;
+      background: #122a43e8;
+      box-shadow: 0 12px 32px #18334c12;
+    }
+
+    .page-sidebar a {
+      display: block;
+      padding: 11px 12px;
+      border-radius: 8px;
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .page-sidebar button {
+      display: block;
+      width: 100%;
+      padding: 11px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .page-sidebar a:hover,
+    .page-sidebar a:focus-visible,
+    .page-sidebar button:hover {
+      background: #ffffff20;
+    }
+
+    .page-sidebar a.is-active {
+      background: #1769aa;
+    }
+
+    .page-sidebar .back-home-link {
+      margin-top: 6px;
+      border-top: 1px solid #ffffff55;
+      border-radius: 0 0 8px 8px;
+    }
+
+    h1 { margin-top: 0; color: var(--navy); }
+    .intro { color: var(--muted); line-height: 1.55; }
+
+    .notice {
+      margin: 24px 0;
+      padding: 14px 16px;
+      border-left: 4px solid #c8102e;
+      border-radius: 6px;
+      background: #fff7e6;
+      color: #78520a;
+      line-height: 1.5;
+    }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .field { display: grid; gap: 7px; margin-bottom: 18px; }
+    label { font-size: 14px; font-weight: 650; }
+
+    input, select, textarea, button { font: inherit; }
+
+    input, select, textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid #cbd6e1;
+      border-radius: 8px;
+      background: white;
+      color: inherit;
+    }
+
+    textarea { min-height: 150px; resize: vertical; }
+
+    input:focus, select:focus, textarea:focus, a:focus-visible, button:focus-visible {
+      outline: 3px solid #78b9ee;
+      outline-offset: 2px;
+    }
+
+    button {
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--blue);
+      color: white;
+      font-weight: 700;
+    }
+
+    button:disabled { background: #94a3b8; cursor: not-allowed; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .secondary-button { background: #64748b; }
+    .status-message {
+      min-height: 22px;
+      margin: 12px 0 0;
+      color: #53657a;
+      line-height: 1.45;
+    }
+    .status-message.error { color: #b42318; }
+    .status-message.success { color: #18794e; }
+
+    .github-config {
+      margin: 20px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+    .github-config summary { cursor: pointer; font-weight: 700; }
+    .token-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .journal {
+      margin-top: 32px;
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+    }
+    .journal-list { display: grid; gap: 12px; }
+    .journal-entry {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .journal-summary {
+      display: grid;
+      width: 100%;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 0;
+      background: #fff;
+      color: var(--navy);
+      text-align: left;
+    }
+    .journal-summary:hover,
+    .journal-summary:focus-visible {
+      background: #f8fafc;
+    }
+    .journal-summary strong { font-size: 15px; }
+    .journal-summary-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      color: #53657a;
+      font-size: 13px;
+      text-align: right;
+    }
+    .journal-details {
+      padding: 0 16px 14px;
+      border-top: 1px solid var(--line);
+      background: #fff;
+    }
+    .journal-details p {
+      margin: 12px 0 0;
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+    .journal-entry:not(.is-open) .journal-details { display: none; }
+    .journal-entry.is-open .journal-summary { background: #f8fafc; }
+    .edit-event-button,
+    .cancel-edit-button {
+      margin-top: 12px;
+      background: #64748b;
+    }
+    .event-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .delete-event-button {
+      margin-top: 12px;
+      background: #b42318;
+    }
+    .delete-event-button:hover,
+    .delete-event-button:focus-visible {
+      background: #8f1d14;
+    }
+    .edit-event-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .edit-event-form .edit-details-field,
+    .edit-event-form .edit-actions {
+      grid-column: 1 / -1;
+    }
+    .edit-event-form input,
+    .edit-event-form select,
+    .edit-event-form textarea { min-height: 42px; }
+    .edit-event-form textarea { min-height: 120px; }
+    .edit-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .empty-journal { color: var(--muted); }
+    .history-controls { margin: 12px 0; }
+
+    @media print {
+      body { background: white; }
+      body::before, .topbar, .page-sidebar, .notice, form, .github-config, .actions,
+      .status-message, .history-controls, #journal-heading, .event-actions, .edit-event-button,
+      .edit-event-form { display: none !important; }
+      .page-layout {
+        display: block;
+        width: 100%;
+        margin: 0;
+      }
+      main {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+      }
+      .journal { border: 0; padding: 0; }
+      .journal-entry {
+        break-inside: avoid;
+        border: 0;
+        border-bottom: 1px solid #ccc;
+        border-radius: 0;
+        padding: 10px 0;
+      }
+      .journal-entry:not(.is-open) .journal-details {
+        display: block;
+      }
+      .journal-summary {
+        padding: 8px 0;
+        background: transparent;
+      }
+      .journal-details {
+        padding: 0;
+        border: 0;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .form-grid { grid-template-columns: 1fr; gap: 0; }
+      .page-layout {
+        width: calc(100% - 32px);
+        grid-template-columns: 1fr;
+        margin: 24px auto;
+        gap: 12px;
+      }
+      .page-sidebar {
+        position: static;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .token-row { grid-template-columns: 1fr; }
+        .edit-event-form { grid-template-columns: 1fr; }
+        .edit-event-form .edit-details-field,
+        .edit-event-form .edit-actions { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo-association.png" alt="">
+      <span>Espace MUSCU</span>
+    </div>
+    <a class="back-link" href="index.html">Retour à l’espace associatif</a>
+  </header>
+
+  <div class="page-layout">
+    <nav class="page-sidebar" aria-label="Navigation de la main courante">
+      <a href="#new-event" class="is-active" aria-current="page">Nouvel événement</a>
+      <a href="#journal-heading">Historique de la main courante</a>
+      <button id="back-previous-button" type="button">Retour</button>
+      <a class="back-home-link" href="index.html?retour=accueil">Retour Accueil</a>
+    </nav>
+
+    <main>
+    <section id="new-event-view" aria-labelledby="new-event">
+    <h1 id="new-event">Main courante</h1>
+    <p class="intro">Renseignez les événements particuliers survenus pendant votre poste.</p>
+
+    <p class="notice">
+      Les saisies sont enregistrées comme journal dans le dépôt GitHub <strong>presidentusgmusculation/structureglobale</strong>.
+      Utilisez un jeton GitHub dont les permissions sont limitées au dépôt et à l’écriture du contenu.
+    </p>
+
+    <details class="github-config">
+      <summary>Configuration GitHub</summary>
+      <div class="token-row">
+        <input id="github-token" type="password" autocomplete="off"
+               aria-label="Jeton GitHub" placeholder="Jeton à accès limité au dépôt">
+        <button id="save-token" type="button" class="secondary-button">Activer</button>
+      </div>
+    </details>
+
+    <form id="event-form">
+      <div class="form-grid">
+        <div class="field">
+          <label for="coach-name">Prénom du coach</label>
+          <select id="coach-name" name="coachName" required>
+            <option value="" selected disabled>Choisir un prénom</option>
+            <option value="Madjid">Madjid</option>
+            <option value="Maxime">Maxime</option>
+            <option value="Bruno">Bruno</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="event-date">Date</label>
+          <input id="event-date" name="eventDate" type="date" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="event-type">Type d’événement</label>
+        <select id="event-type" name="eventType" required>
+          <option value="" selected disabled>Choisir un type d’événement</option>
+          <option value="Incident matériel">Incident matériel</option>
+          <option value="Incident humain">Incident humain</option>
+          <option value="Accident matériel">Accident matériel</option>
+          <option value="Accident humain">Accident humain</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="event-details">Informations</label>
+        <textarea id="event-details" name="eventDetails" rows="6" required></textarea>
+      </div>
+
+      <div class="actions">
+        <button id="save-event" type="submit">Enregistrer dans GitHub</button>
+      </div>
+      <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+    </form>
+    </section>
+
+    <section id="history-view" class="journal" aria-labelledby="journal-heading" hidden>
+      <h2 id="journal-heading">Historique des événements</h2>
+      <div class="history-controls">
+        <button id="print-journal" type="button" class="secondary-button">Imprimer le journal</button>
+      </div>
+      <p id="history-status-message" class="status-message" role="status" aria-live="polite"></p>
+      <div id="journal-list" class="journal-list">
+        <p class="empty-journal">Chargement du journal...</p>
+      </div>
+    </section>
+    </main>
+  </div>
+
+  <script>
+    const GITHUB_OWNER = "presidentusgmusculation";
+    const GITHUB_REPO = "structureglobale";
+    let GITHUB_BRANCH = "main";
+    const JOURNAL_PATH = "main-courante/journal.json";
+    const TOKEN_STORAGE_KEY = "muscu-github-token";
+
+    const eventForm = document.querySelector("#event-form");
+    const eventDate = document.querySelector("#event-date");
+    const journalList = document.querySelector("#journal-list");
+    const statusMessages = document.querySelectorAll(".status-message");
+    const newEventView = document.querySelector("#new-event-view");
+    const historyView = document.querySelector("#history-view");
+    const tokenInput = document.querySelector("#github-token");
+    const saveTokenButton = document.querySelector("#save-token");
+    const saveEventButton = document.querySelector("#save-event");
+    const backPreviousButton = document.querySelector("#back-previous-button");
+
+    let journalEntries = [];
+    let journalSha = null;
+    const isPresident =
+      sessionStorage.getItem("muscu-active-profile") === "president" ||
+      localStorage.getItem("muscu-active-profile") === "president";
+
+    backPreviousButton.addEventListener("click", () => {
+      window.location.href = "index.html?retour=coachs";
+    });
+
+    eventDate.value = new Intl.DateTimeFormat("fr-CA", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).format(new Date()).replace(/\u202F/g, "");
+
+    function setStatus(message, type = "") {
+      statusMessages.forEach((statusMessage) => {
+        statusMessage.textContent = message;
+        statusMessage.className = `status-message${type ? ` ${type}` : ""}`;
+      });
+    }
+
+    function showView(viewId) {
+      const showHistory = viewId === "history-view";
+      newEventView.hidden = showHistory;
+      historyView.hidden = !showHistory;
+
+      document.querySelectorAll(".page-sidebar a[href^='#']").forEach((link) => {
+        const isActive = showHistory
+          ? link.getAttribute("href") === "#journal-heading"
+          : link.getAttribute("href") === "#new-event";
+        link.classList.toggle("is-active", isActive);
+        if (isActive) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+    }
+
+    function getToken() {
+      return sessionStorage.getItem(TOKEN_STORAGE_KEY) || "";
+    }
+
+    function escapeText(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function escapeAttribute(value) {
+      return escapeText(value).replace(/"/g, "&quot;");
+    }
+
+    function ensureEntryIds(entries) {
+      entries.forEach((entry, index) => {
+        if (!entry.id) {
+          entry.id = `legacy-${entry.eventDate || "sans-date"}-${entry.createdAt || index}-${index}`;
+        }
+      });
+      return entries;
+    }
+
+    function renderJournal() {
+      if (!journalEntries.length) {
+        journalList.innerHTML = '<p class="empty-journal">Aucun événement enregistré.</p>';
+        return;
+      }
+
+      const entries = [...journalEntries].sort((a, b) =>
+        `${b.eventDate}T${b.createdAt || "00:00"}`.localeCompare(
+          `${a.eventDate}T${a.createdAt || "00:00"}`
+        )
+      );
+
+      journalList.innerHTML = entries.map((entry) => `
+        <article class="journal-entry">
+          <button class="journal-summary" type="button" aria-expanded="false">
+            <strong>${escapeText(entry.eventType)}</strong>
+            <span class="journal-summary-meta">
+              <span>${escapeText(entry.eventDate)}</span>
+              <span>— Coach : ${escapeText(entry.coachName)}</span>
+            </span>
+          </button>
+          <div class="journal-details">
+            <p>${escapeText(entry.eventDetails)}</p>
+            ${isPresident ? `
+              <div class="event-actions">
+                <button class="edit-event-button" type="button" data-event-id="${escapeAttribute(entry.id)}">
+                  Modifier cet événement
+                </button>
+                <button class="delete-event-button" type="button" data-event-id="${escapeAttribute(entry.id)}">
+                  Supprimer cet événement
+                </button>
+              </div>
+            ` : ""}
+          </div>
+        </article>
+      `).join("");
+
+      journalList.querySelectorAll(".journal-summary").forEach((button) => {
+        button.addEventListener("click", () => {
+          const entry = button.closest(".journal-entry");
+          const isOpen = entry.classList.toggle("is-open");
+          button.setAttribute("aria-expanded", String(isOpen));
+        });
+      });
+
+      if (isPresident) {
+        journalList.querySelectorAll(".edit-event-button").forEach((button) => {
+          button.addEventListener("click", () => openEditForm(button.dataset.eventId));
+        });
+        journalList.querySelectorAll(".delete-event-button").forEach((button) => {
+          button.addEventListener("click", () => deleteEvent(button.dataset.eventId));
+        });
+      }
+    }
+
+    function utf8ToBase64(value) {
+      const bytes = new TextEncoder().encode(value);
+      let binary = "";
+      bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+      return btoa(binary);
+    }
+
+    function base64ToUtf8(value) {
+      const binary = atob(value);
+      const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
+    async function githubRequest(path, options = {}) {
+      const token = getToken();
+      const headers = {
+        Accept: "application/vnd.github+json",
+        "X-Github-Api-Version": "2022-11-28",
+        ...(token ? { Authorization: `Bearer ${token}` } : {})
+      };
+      const response = await fetch(
+        `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${path}?ref=${GITHUB_BRANCH}`,
+        { ...options, headers: { ...headers, ...(options.headers || {}) } }
+      );
+      if (!response.ok && response.status !== 404) {
+        let detail = "";
+        try { detail = (await response.json()).message || ""; } catch (_) {}
+        throw new Error(detail || `Erreur GitHub (${response.status})`);
+      }
+      return response.status === 404 ? null : response.json();
+    }
+
+    async function loadJournal() {
+      try {
+        const repositoryResponse = await fetch(
+          `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}`,
+          {
+            headers: {
+              Accept: "application/vnd.github+json",
+              "X-Github-Api-Version": "2022-11-28",
+              ...(getToken() ? { Authorization: `Bearer ${getToken()}` } : {})
+            }
+          }
+        );
+        if (repositoryResponse.ok) {
+          const repository = await repositoryResponse.json();
+          GITHUB_BRANCH = repository.default_branch || GITHUB_BRANCH;
+        }
+        const file = await githubRequest(JOURNAL_PATH);
+        if (!file) {
+          journalEntries = [];
+          journalSha = null;
+          renderJournal();
+          return;
+        }
+        journalSha = file.sha;
+        const content = base64ToUtf8(file.content.replace(/\n/g, ""));
+        journalEntries = ensureEntryIds(JSON.parse(content));
+        if (!Array.isArray(journalEntries)) journalEntries = [];
+        renderJournal();
+      } catch (error) {
+        journalList.innerHTML = '<p class="empty-journal">Impossible de charger le journal GitHub.</p>';
+        setStatus(error.message, "error");
+      }
+    }
+
+    async function saveToken() {
+      const token = tokenInput.value.trim();
+      if (!token) {
+        setStatus("Renseignez un jeton GitHub.", "error");
+        return;
+      }
+      sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
+      tokenInput.value = "";
+      setStatus("Jeton activé pour cette session du navigateur.", "success");
+    }
+
+    function openEditForm(eventId) {
+      if (!isPresident) return;
+      const entry = journalEntries.find((item) => item.id === eventId);
+      if (!entry) {
+        setStatus("Événement introuvable.", "error");
+        return;
+      }
+
+      const button = [...journalList.querySelectorAll(".edit-event-button")]
+        .find((item) => item.dataset.eventId === eventId);
+      const details = button?.closest(".journal-details");
+      if (!details) return;
+
+      const coachOptions = ["Madjid", "Maxime", "Bruno"];
+      const eventTypes = [
+        "Incident matériel",
+        "Incident humain",
+        "Accident matériel",
+        "Accident humain"
+      ];
+
+      details.innerHTML = `
+        <form class="edit-event-form" data-event-id="${escapeAttribute(entry.id)}">
+          <div class="field">
+            <label>Prénom du coach</label>
+            <select name="editCoachName" required>
+              ${coachOptions.map((name) => `
+                <option value="${name}"${entry.coachName === name ? " selected" : ""}>${name}</option>
+              `).join("")}
+            </select>
+          </div>
+          <div class="field">
+            <label>Date</label>
+            <input name="editEventDate" type="date" value="${escapeAttribute(entry.eventDate)}" required>
+          </div>
+          <div class="field edit-details-field">
+            <label>Type d’événement</label>
+            <select name="editEventType" required>
+              ${eventTypes.map((type) => `
+                <option value="${escapeAttribute(type)}"${entry.eventType === type ? " selected" : ""}>${escapeText(type)}</option>
+              `).join("")}
+            </select>
+          </div>
+          <div class="field edit-details-field">
+            <label>Informations</label>
+            <textarea name="editEventDetails" rows="5" required>${escapeText(entry.eventDetails)}</textarea>
+          </div>
+          <div class="edit-actions">
+            <button type="submit">Enregistrer les modifications</button>
+            <button class="cancel-edit-button" type="button">Annuler</button>
+          </div>
+        </form>
+      `;
+
+      const editForm = details.querySelector(".edit-event-form");
+      editForm.addEventListener("submit", (formEvent) => updateEvent(formEvent, eventId));
+      details.querySelector(".cancel-edit-button").addEventListener("click", renderJournal);
+    }
+
+    async function deleteEvent(eventId) {
+      if (!isPresident) return;
+
+      const entry = journalEntries.find((item) => item.id === eventId);
+      if (!entry) {
+        setStatus("Événement introuvable.", "error");
+        return;
+      }
+
+      if (!window.confirm(
+        `Supprimer définitivement l’événement « ${entry.eventType} » du ${entry.eventDate} ?`
+      )) {
+        return;
+      }
+
+      const token = getToken();
+      if (!token) {
+        setStatus("Configurez d’abord un jeton GitHub.", "error");
+        document.querySelector(".github-config").open = true;
+        return;
+      }
+
+      setStatus("Suppression dans GitHub...");
+
+      try {
+        const latestFile = await githubRequest(JOURNAL_PATH);
+        if (!latestFile) throw new Error("Le journal GitHub est introuvable.");
+
+        const latestEntries = JSON.parse(base64ToUtf8(latestFile.content.replace(/\n/g, "")));
+        if (!Array.isArray(latestEntries)) throw new Error("Format du journal invalide.");
+        ensureEntryIds(latestEntries);
+
+        const index = latestEntries.findIndex((item) => item.id === eventId);
+        if (index === -1) throw new Error("Événement introuvable dans GitHub.");
+
+        const [deletedEntry] = latestEntries.splice(index, 1);
+        const response = await fetch(
+          `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${JOURNAL_PATH}`,
+          {
+            method: "PUT",
+            headers: {
+              Accept: "application/vnd.github+json",
+              "X-Github-Api-Version": "2022-11-28",
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              message: `Suppression de la main courante du ${deletedEntry.eventDate}`,
+              content: utf8ToBase64(JSON.stringify(latestEntries, null, 2)),
+              branch: GITHUB_BRANCH,
+              sha: latestFile.sha
+            })
+          }
+        );
+
+        if (!response.ok) {
+          let detail = "";
+          try { detail = (await response.json()).message || ""; } catch (_) {}
+          throw new Error(detail || `Erreur GitHub (${response.status})`);
+        }
+
+        const result = await response.json();
+        journalSha = result.content.sha;
+        journalEntries = latestEntries;
+        renderJournal();
+        setStatus("Événement supprimé de GitHub.", "success");
+      } catch (error) {
+        setStatus(error.message, "error");
+      }
+    }
+
+    async function updateEvent(formEvent, eventId) {
+      formEvent.preventDefault();
+      if (!isPresident) return;
+
+      const token = getToken();
+      if (!token) {
+        setStatus("Configurez d’abord un jeton GitHub.", "error");
+        document.querySelector(".github-config").open = true;
+        return;
+      }
+
+      const editForm = formEvent.currentTarget;
+      const submitButton = editForm.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      setStatus("Modification dans GitHub...");
+
+      try {
+        const latestFile = await githubRequest(JOURNAL_PATH);
+        if (!latestFile) throw new Error("Le journal GitHub est introuvable.");
+
+        const latestEntries = JSON.parse(base64ToUtf8(latestFile.content.replace(/\n/g, "")));
+        if (!Array.isArray(latestEntries)) throw new Error("Format du journal invalide.");
+        ensureEntryIds(latestEntries);
+
+        const index = latestEntries.findIndex((item) => item.id === eventId);
+        if (index === -1) throw new Error("Événement introuvable dans GitHub.");
+
+        latestEntries[index] = {
+          ...latestEntries[index],
+          coachName: editForm.elements.editCoachName.value,
+          eventDate: editForm.elements.editEventDate.value,
+          eventType: editForm.elements.editEventType.value,
+          eventDetails: editForm.elements.editEventDetails.value.trim(),
+          updatedAt: new Date().toISOString(),
+          updatedBy: "Président"
+        };
+
+        const response = await fetch(
+          `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${JOURNAL_PATH}`,
+          {
+            method: "PUT",
+            headers: {
+              Accept: "application/vnd.github+json",
+              "X-Github-Api-Version": "2022-11-28",
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              message: `Modification de la main courante du ${latestEntries[index].eventDate}`,
+              content: utf8ToBase64(JSON.stringify(latestEntries, null, 2)),
+              branch: GITHUB_BRANCH,
+              sha: latestFile.sha
+            })
+          }
+        );
+
+        if (!response.ok) {
+          let detail = "";
+          try { detail = (await response.json()).message || ""; } catch (_) {}
+          throw new Error(detail || `Erreur GitHub (${response.status})`);
+        }
+
+        const result = await response.json();
+        journalSha = result.content.sha;
+        journalEntries = latestEntries;
+        renderJournal();
+        setStatus("Événement modifié dans GitHub.", "success");
+      } catch (error) {
+        setStatus(error.message, "error");
+        submitButton.disabled = false;
+      }
+    }
+
+    async function saveEvent(event) {
+      event.preventDefault();
+      const token = getToken();
+      if (!token) {
+        setStatus("Configurez d’abord un jeton GitHub.", "error");
+        document.querySelector(".github-config").open = true;
+        tokenInput.focus();
+        return;
+      }
+
+      saveEventButton.disabled = true;
+      setStatus("Enregistrement dans GitHub...");
+
+      try {
+        const latestFile = await githubRequest(JOURNAL_PATH);
+        let latestEntries = [];
+        if (latestFile) {
+          latestEntries = JSON.parse(base64ToUtf8(latestFile.content.replace(/\n/g, "")));
+          journalSha = latestFile.sha;
+          if (!Array.isArray(latestEntries)) latestEntries = [];
+        }
+        ensureEntryIds(latestEntries);
+
+        const now = new Date();
+        latestEntries.push({
+          id: crypto.randomUUID ? crypto.randomUUID() : String(now.getTime()),
+          coachName: document.querySelector("#coach-name").value,
+          eventDate: eventDate.value,
+          eventType: document.querySelector("#event-type").value,
+          eventDetails: document.querySelector("#event-details").value.trim(),
+          createdAt: now.toISOString()
+        });
+
+        const body = {
+          message: `Ajout de la main courante du ${eventDate.value}`,
+          content: utf8ToBase64(JSON.stringify(latestEntries, null, 2)),
+          branch: GITHUB_BRANCH,
+          ...(journalSha ? { sha: journalSha } : {})
+        };
+
+        const response = await fetch(
+          `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${JOURNAL_PATH}`,
+          {
+            method: "PUT",
+            headers: {
+              Accept: "application/vnd.github+json",
+              "X-Github-Api-Version": "2022-11-28",
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(body)
+          }
+        );
+
+        if (!response.ok) {
+          let detail = "";
+          try { detail = (await response.json()).message || ""; } catch (_) {}
+          throw new Error(detail || `Erreur GitHub (${response.status})`);
+        }
+
+        const result = await response.json();
+        journalSha = result.content.sha;
+        journalEntries = latestEntries;
+        renderJournal();
+        eventForm.reset();
+        eventDate.value = new Intl.DateTimeFormat("fr-CA", {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }).format(new Date()).replace(/\u202F/g, "");
+        setStatus("Événement enregistré dans GitHub.", "success");
+      } catch (error) {
+        setStatus(error.message, "error");
+      } finally {
+        saveEventButton.disabled = false;
+      }
+    }
+
+    saveTokenButton.addEventListener("click", saveToken);
+    eventForm.addEventListener("submit", saveEvent);
+    document.querySelector("#print-journal").addEventListener("click", () => window.print());
+
+    document.querySelectorAll(".page-sidebar a[href^='#']").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        showView(link.getAttribute("href") === "#journal-heading" ? "history-view" : "new-event-view");
+      });
+    });
+
+    showView(window.location.hash === "#journal-heading" ? "history-view" : "new-event-view");
+    loadJournal();
+  </script>
+</body>
+</html>
