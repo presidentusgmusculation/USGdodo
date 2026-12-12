@@ -3,12 +3,12 @@
 const fs = require('fs');
 const path = require('path');
 
-const repo = process.env.GITHUB_REPO;
+const repo = process.env.GITHUB_REPO || 'presidentusgmusculation/USGdodo';
 const token = process.env.GITHUB_TOKEN;
 const branch = process.env.GITHUB_BRANCH || 'main';
-const filePath = process.env.GITHUB_FILE_PATH || 'data/planning.json';
+const filePath = process.env.GITHUB_FILE_PATH || 'planning-coach/data/planning.json';
 
-const rootDir = path.resolve(__dirname, '..');
+const rootDir = path.resolve(__dirname, '../..');
 const localFile = path.join(rootDir, filePath);
 const localDir = path.dirname(localFile);
 
