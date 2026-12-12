@@ -243,7 +243,7 @@
             <h2>Autoriser la publication</h2>
             <p class="admin-help">
                 Saisissez un jeton GitHub à accès finement limité, avec l’autorisation « Contents: Read and write »
-                sur le seul dépôt <strong>presidentusgmusculation/dimanches</strong>.
+                sur le seul dépôt <strong>presidentusgmusculation/USGdodo</strong>.
                 Il sera utilisé pour cet envoi uniquement et ne sera pas enregistré.
                 Après l’enregistrement, un brouillon de courriel s’ouvrira ; vous devrez cliquer sur « Envoyer » dans votre messagerie.
             </p>
@@ -262,9 +262,9 @@
         const adminPassword = 'USGmusculation';
         const adminEmail = 'president.usg.musculation@outlook.fr';
         const githubOwner = 'presidentusgmusculation';
-        const githubRepository = 'dimanches';
+        const githubRepository = 'USGdodo';
         const githubBranch = 'main';
-        const githubFilePath = 'data.json';
+        const githubFilePath = 'dimanches/data.json';
         const githubApiUrl = `https://api.github.com/repos/${githubOwner}/${githubRepository}/contents/${githubFilePath}`;
         const dataUrl = `https://raw.githubusercontent.com/${githubOwner}/${githubRepository}/${githubBranch}/${githubFilePath}?t=${Date.now()}`;
         const defaultNames = ['Yann', 'Jacky', 'Sarah', 'Dominique', 'Stéphane', 'Claude', 'Madjid', 'Carole'];
