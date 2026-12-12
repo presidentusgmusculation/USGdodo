@@ -1765,11 +1765,20 @@
 
         function openGitHubConfig() {
             const savedConfig = JSON.parse(localStorage.getItem('github_upload_config') || '{}');
+            const defaultOwner = 'presidentusgmusculation';
+            if ((savedConfig.owner || defaultOwner) === defaultOwner && savedConfig.repo === 'planning-coach') {
+                const legacyPath = typeof savedConfig.path === 'string' && savedConfig.path
+                    ? savedConfig.path
+                    : 'index.html';
+                savedConfig.repo = 'USGdodo';
+                savedConfig.path = `planning-coach/${legacyPath.replace(/^\/+/, '')}`;
+                localStorage.setItem('github_upload_config', JSON.stringify(savedConfig));
+            }
             document.getElementById('githubTokenInput').value = sessionStorage.getItem('github_pat') || '';
-            document.getElementById('githubOwnerInput').value = savedConfig.owner || 'presidentusgmusculation';
-            document.getElementById('githubRepoInput').value = savedConfig.repo || 'planning-coach';
+            document.getElementById('githubOwnerInput').value = savedConfig.owner || defaultOwner;
+            document.getElementById('githubRepoInput').value = savedConfig.repo || 'USGdodo';
             document.getElementById('githubBranchInput').value = savedConfig.branch || 'main';
-            document.getElementById('githubPathInput').value = savedConfig.path || 'index.html';
+            document.getElementById('githubPathInput').value = savedConfig.path || 'planning-coach/index.html';
             document.getElementById('githubUploadError').style.display = 'none';
             const confirmButton = document.getElementById('githubConfirmBtn');
             confirmButton.disabled = false;
@@ -1842,7 +1851,7 @@
                 };
 
                 await uploadTextToGitHub(
-                    `${apiRoot}/data/planning.json`,
+                    `${apiRoot}/planning-coach/data/planning.json`,
                     headers,
                     branch,
                     JSON.stringify(planningData, null, 2),

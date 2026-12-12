@@ -23,10 +23,10 @@ function loadDotEnv() {
 
 loadDotEnv();
 
-const repo = process.env.GITHUB_REPO;
+const repo = process.env.GITHUB_REPO || 'presidentusgmusculation/USGdodo';
 const token = process.env.GITHUB_TOKEN;
 const branch = process.env.GITHUB_BRANCH || 'main';
-const filePath = process.env.GITHUB_FILE_PATH || 'data/planning.json';
+const filePath = process.env.GITHUB_FILE_PATH || 'planning-coach/data/planning.json';
 
 if (!repo || !token) {
   console.error('Variables manquantes : GITHUB_REPO et GITHUB_TOKEN');

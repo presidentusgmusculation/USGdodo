@@ -7,7 +7,8 @@ Cette application est conservée dans son propre dossier au sein du regroupement
 - La page charge les données de `data/planning.json`.
 - Le bouton « Dimanches » ouvre l’application distincte `../dimanches/`, qui utilise son propre fichier `data.json`.
 - Les deux applications ne partagent pas actuellement leurs données.
-- « Publier GitHub » publie le planning vers le dépôt indiqué dans la configuration de la page, par défaut `planning-coach`.
+- « Publier GitHub » publie le planning dans `presidentusgmusculation/USGdodo`, sous `planning-coach/data/planning.json` et `planning-coach/index.html`. La configuration enregistrée du dépôt `planning-coach` est migrée automatiquement vers ces chemins.
+- Les scripts serveur et de synchronisation utilisent les mêmes cibles par défaut. Ils requièrent un `GITHUB_TOKEN` autorisé à écrire dans `USGdodo`.
 
 ## Utilisation locale
 
