@@ -1,6 +1,8 @@
 # USG Musculation — regroupement local
 
-Ce dossier regroupe les cinq dépôts GitHub actuels sans créer ni publier de nouveau dépôt. Chaque projet reste dans son propre sous-dossier afin de conserver ses fichiers et ses chemins relatifs.
+Ce dossier regroupe les cinq dépôts GitHub actuels dans le dépôt public [USGdodo](https://github.com/presidentusgmusculation/USGdodo). Chaque projet reste dans son propre sous-dossier afin de conserver ses fichiers et ses chemins relatifs.
+
+Le portail publié est accessible à l’adresse <https://presidentusgmusculation.github.io/USGdodo/>.
 
 ## Arborescence
 
@@ -25,6 +27,6 @@ Ouvrez ensuite `http://localhost:8000/` dans le navigateur.
 
 ## Synchronisation GitHub
 
-Les fonctions de publication et de synchronisation des applications gardent leurs réglages d’origine et continuent donc à cibler leurs dépôts actuels (`structureglobale`, `planning-coach` et `dimanches`). Elles ne publient pas automatiquement dans un futur dépôt regroupé.
+Les fonctions de publication et de synchronisation des applications gardent leurs réglages d’origine et continuent donc à cibler leurs dépôts actuels (`structureglobale`, `planning-coach` et `dimanches`). Elles ne publient pas automatiquement dans `USGdodo`.
 
 Le portail statique masque certains contenus selon le profil, mais cette vérification dans le navigateur ne constitue pas une protection réelle. Toute donnée ou tout document publié sur un site public reste accessible par son URL directe.
