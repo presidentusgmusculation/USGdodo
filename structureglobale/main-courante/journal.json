@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "id": "96ae55c4-f9d4-4dc0-8bb5-f03892938cb3",
+    "coachName": "Bruno",
+    "eventDate": "2026-12-12",
+    "eventType": "Incident matériel",
+    "eventDetails": "test nouveau serveur",
+    "createdAt": "2026-12-12T14:57:44.255Z"
+  }
+]
