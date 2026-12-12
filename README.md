@@ -27,6 +27,6 @@ Ouvrez ensuite `http://localhost:8000/` dans le navigateur.
 
 ## Synchronisation GitHub
 
-Les fonctions de publication et de synchronisation des applications gardent leurs réglages d’origine et continuent donc à cibler leurs dépôts actuels (`structureglobale`, `planning-coach` et `dimanches`). Elles ne publient pas automatiquement dans `USGdodo`.
+Les lectures et écritures des applications sont regroupées dans `presidentusgmusculation/USGdodo` : la main courante utilise `structureglobale/main-courante/journal.json`, la rotation des dimanches utilise `dimanches/data.json`, et le planning utilise `planning-coach/data/planning.json`. La publication du planning enregistre aussi sa page dans `planning-coach/index.html`. Les fonctions d’écriture nécessitent un jeton GitHub ayant les permissions adaptées sur `USGdodo`.
 
 Le portail statique masque certains contenus selon le profil, mais cette vérification dans le navigateur ne constitue pas une protection réelle. Toute donnée ou tout document publié sur un site public reste accessible par son URL directe.
