@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Annonce de disponibilité pour chaque dimanche.">
+    <title>Rotation des dimanches</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --page: #090909;
+            --surface: #171717;
+            --surface-raised: #202020;
+            --line: #454545;
+            --text: #f7f3f3;
+            --muted: #c4b8b8;
+            --red: #e32636;
+            --red-dark: #8d101b;
+            --green: #64d99b;
+            --warning: #ffd166;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #050505 0%, #260609 48%, #a70e1c 100%);
+            background-attachment: fixed;
+            color: var(--text);
+            font-family: "Segoe UI", Tahoma, sans-serif;
+        }
+        header { padding: 28px 18px 22px; border-bottom: 1px solid rgba(255,255,255,.16); }
+        .header-inner, main { width: min(1120px, 100%); margin: 0 auto; }
+        .header-inner { display: grid; grid-template-columns: clamp(76px, 11vw, 120px) minmax(0, 1fr) clamp(76px, 11vw, 120px); align-items: center; gap: 20px; text-align: center; }
+        .header-logo { display: block; width: 100%; aspect-ratio: 1; justify-self: center; border: 1px solid rgba(255,255,255,.2); border-radius: 6px; background: #000; object-fit: cover; }
+        .header-copy { min-width: 0; }
+        h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.4rem); }
+        header p { margin: 8px 0 0; color: #f1dfe1; }
+        main { padding: 20px 16px 48px; }
+        .panel {
+            margin-bottom: 16px;
+            padding: 18px;
+            border: 1px solid rgba(255,255,255,.16);
+            border-radius: 10px;
+            background: rgba(15,15,15,.9);
+            box-shadow: 0 10px 28px rgba(0,0,0,.2);
+        }
+        .panel h2 { margin: 0 0 12px; font-size: 1.15rem; }
+        .notice { margin: 0; color: var(--muted); line-height: 1.55; }
+        .notice strong { color: var(--warning); }
+        .toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+        .field { display: flex; flex: 1 1 210px; flex-direction: column; gap: 6px; }
+        label { font-weight: 650; }
+        input, select, button {
+            min-height: 42px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 9px 11px;
+            font: inherit;
+        }
+        input, select { background: #101010; color: var(--text); }
+        input[type="checkbox"] { min-height: auto; width: 20px; height: 20px; accent-color: var(--red); }
+        button { border-color: var(--red); background: var(--red-dark); color: #fff; font-weight: 650; cursor: pointer; }
+        button:hover { background: #b91524; }
+        button.secondary { border-color: var(--line); background: var(--surface-raised); }
+        button.secondary:hover { background: #303030; }
+        button:disabled { opacity: .55; cursor: not-allowed; }
+        .notification-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .notification-actions [hidden] { display: none; }
+        #status { min-height: 1.4em; margin: 12px 0 0; color: var(--green); }
+        #status.error { color: #ff9a9a; }
+        .filter-row { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+        #dateCount { margin: 0 0 2px auto; color: var(--muted); }
+        .schedule-layout { display: grid; grid-template-columns: minmax(240px, 280px) minmax(0, 1fr); align-items: start; gap: 16px; }
+        .control-panels { display: grid; grid-template-columns: 1fr; align-content: start; gap: 16px; }
+        .control-panels > .panel { margin-bottom: 0; }
+        #sundayList { display: grid; gap: 12px; }
+        .sunday-card { overflow: hidden; border: 1px solid #d8e0dc; border-radius: 6px; background: #fff; }
+        .sunday-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 12px 15px; border-bottom: 1px solid #d8e0dc; background: #e5f1e9; }
+        .sunday-heading h2 { margin: 0; color: #28634e; font-size: 1.05rem; text-transform: capitalize; }
+        .sunday-hours { color: #62717d; font-size: .82rem; white-space: nowrap; }
+        .date-summary { display: grid; gap: 7px; min-width: 0; }
+        .availability-summary { display: flex; flex-wrap: wrap; gap: 6px; }
+        .summary-pill { display: inline-flex; align-items: center; padding: 4px 9px; border: 1px solid #b9d8c4; border-radius: 999px; background: #fff; color: #245c45; font-size: .78rem; font-weight: 700; line-height: 1.35; }
+        .summary-empty { color: #62717d; font-size: .8rem; }
+        .availability-action { display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 10px 15px; color: #202b36; }
+        .availability-action label { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+        .availability-action input { width: 20px; height: 20px; accent-color: #28634e; cursor: pointer; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; min-width: 660px; border-collapse: collapse; color: #202b36; font-size: .85rem; }
+        th, td { min-width: 72px; padding: 7px 5px; border-right: 1px solid #e6ebe8; border-bottom: 1px solid #e6ebe8; text-align: center; }
+        thead th { background: #f3f6f4; color: #45545f; font-weight: 700; }
+        tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+        th:first-child { position: sticky; left: 0; min-width: 130px; text-align: left; }
+        thead th:first-child { z-index: 1; background: #f3f6f4; }
+        tbody th:first-child { background: #fff; }
+        .availability-checkbox { width: 19px; height: 19px; margin: 0; accent-color: #28634e; cursor: pointer; vertical-align: middle; }
+        .available-mark { color: #28634e; font-weight: 800; }
+        .empty-mark { color: #a5afb5; }
+        .table-empty { padding: 18px; color: #62717d; text-align: center; }
+        .empty-state { padding: 24px; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); text-align: center; }
+        details.admin-panel summary { cursor: pointer; font-weight: 700; }
+        details.admin-panel[open] summary { margin-bottom: 14px; }
+        .admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .admin-form { display: grid; align-content: start; gap: 9px; padding: 14px; border: 1px solid var(--line); border-radius: 8px; }
+        .admin-form h3 { margin: 0 0 2px; font-size: 1rem; }
+        .admin-form button { margin-top: 3px; }
+        .admin-help { margin: 12px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+        dialog { width: min(520px, calc(100% - 32px)); border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); }
+        dialog::backdrop { background: rgba(0,0,0,.72); }
+        dialog form { display: grid; gap: 10px; }
+        dialog h2, dialog .admin-help { margin: 0; }
+        #guideDialog[open] { position: fixed; inset: auto 16px 16px auto; margin: 0; max-height: calc(100vh - 32px); overflow-y: auto; }
+        #guideDialog::backdrop { background: rgba(0,0,0,.2); }
+        .guide-progress { margin: 0 0 8px; color: var(--muted); font-size: .85rem; }
+        .guide-text { margin: 0; line-height: 1.55; }
+        .tour-highlight { position: relative; z-index: 1; outline: 3px solid var(--warning); outline-offset: 3px; animation: tour-highlight-blink 1s step-end infinite; }
+        @keyframes tour-highlight-blink {
+            0%, 100% { outline-color: var(--warning); box-shadow: 0 0 0 5px rgba(255,209,102,.28); }
+            50% { outline-color: transparent; box-shadow: 0 0 0 5px transparent; }
+        }
+
+        @media (max-width: 680px) {
+            header { padding: 18px 12px; }
+            .header-inner { grid-template-columns: 58px minmax(0, 1fr) 58px; gap: 10px; }
+            .header-logo { width: 58px; }
+            h1 { font-size: clamp(1.2rem, 5vw, 1.7rem); }
+            header p { font-size: .82rem; }
+            .sunday-heading { align-items: flex-start; flex-direction: column; gap: 3px; }
+            .admin-grid { grid-template-columns: 1fr; }
+            #dateCount { flex: 1 0 100%; margin: 0; }
+            #guideDialog[open] { inset: auto 12px 12px; width: auto; }
+        }
+        @media (max-width: 1000px) {
+            .schedule-layout { grid-template-columns: 1fr; }
+            .control-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 800px) {
+            .control-panels { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <img class="header-logo" src="logo%202026.JPG" alt="Logo USG Musculation Gravelines">
+            <div class="header-copy">
+                <h1>Rotation des dimanches</h1>
+                <p>Annoncez simplement votre disponibilité pour chaque dimanche</p>
+            </div>
+            <img class="header-logo" src="logo%202026.JPG" alt="" aria-hidden="true">
+        </div>
+    </header>
+    <main>
+        <section class="panel" aria-labelledby="shareTitle">
+            <h2 id="shareTitle">Positionnement sur les dimanches</h2>
+            <p class="notice">
+                Connexion internet obligatoire. Cette page charge les données enregistrées sur un serveur.
+                Après un enregistrement des modifications, la page peut nécessiter 2 à 4 minutes pour afficher les informations enregistrées.
+                Appuyez sur <kbd>Ctrl</kbd> + <kbd>F5</kbd> pour forcer l’actualisation de la page depuis le serveur.
+            </p>
+            <div class="notification-actions">
+                <button id="startGuideButton" class="secondary" type="button">Comment Faire</button>
+                <button id="forceRefreshButton" class="secondary" type="button">FORCER LA MISE À JOUR</button>
+                <button id="saveGitHubButton" class="secondary" type="button" hidden disabled>Enregistrer les modifications et prévenir</button>
+                <button id="emailFallbackButton" class="secondary" type="button" hidden>Ouvrir le brouillon du courriel</button>
+            </div>
+            <p id="status" role="status" aria-live="polite"></p>
+        </section>
+
+        <div class="schedule-layout">
+            <div class="control-panels">
+                <section class="panel" aria-labelledby="signupTitle">
+                    <h2 id="signupTitle">Choisir votre prénom</h2>
+                    <div class="toolbar">
+                        <div class="field">
+                            <label for="readerSelect">Votre prénom</label>
+                            <select id="readerSelect">
+                                <option value="">Choisir un prénom</option>
+                            </select>
+                        </div>
+                        <p id="dateCount"></p>
+                    </div>
+                </section>
+
+                <section class="panel" aria-labelledby="filterTitle">
+                    <h2 id="filterTitle">Afficher les dimanches</h2>
+                    <div class="filter-row">
+                        <div class="field">
+                            <label for="yearFilter">Année</label>
+                            <select id="yearFilter"></select>
+                        </div>
+                        <div class="field">
+                            <label for="monthFilter">Mois</label>
+                            <select id="monthFilter"></select>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <section id="sundayList" aria-live="polite"></section>
+        </div>
+
+        <details class="panel admin-panel">
+            <summary>Administration de la liste des prénoms</summary>
+            <div class="admin-grid">
+                <form id="addNameForm" class="admin-form">
+                    <h3>Ajouter un prénom</h3>
+                    <label for="newName">Nouveau prénom</label>
+                    <input id="newName" type="text" maxlength="50" autocomplete="off" required>
+                    <label for="addPassword">Mot de passe administrateur</label>
+                    <input id="addPassword" type="password" autocomplete="current-password" required>
+                    <button type="submit">Valider l’ajout</button>
+                </form>
+                <form id="removeNameForm" class="admin-form">
+                    <h3>Supprimer un prénom</h3>
+                    <label for="nameToRemove">Prénom à supprimer</label>
+                    <select id="nameToRemove" required></select>
+                    <label for="removePassword">Mot de passe administrateur</label>
+                    <input id="removePassword" type="password" autocomplete="current-password" required>
+                    <button type="submit">Valider la suppression</button>
+                </form>
+            </div>
+            <p class="admin-help">
+                Le mot de passe protège les actions dans cette page statique, mais n’est pas une authentification serveur.
+                Après toute modification, utilisez le bouton ci-dessus pour publier les changements sur GitHub et prévenir l’administrateur.
+            </p>
+        </details>
+    </main>
+
+    <dialog id="guideDialog" aria-labelledby="guideTitle">
+        <p id="guideProgress" class="guide-progress"></p>
+        <h2 id="guideTitle"></h2>
+        <p id="guideText" class="guide-text"></p>
+        <div class="notification-actions">
+            <button id="guidePrevious" class="secondary" type="button">Précédent</button>
+            <button id="guideNext" type="button">Suivant</button>
+            <button id="guideClose" class="secondary" type="button">Fermer</button>
+        </div>
+    </dialog>
+
+    <dialog id="githubTokenDialog">
+        <form id="githubTokenForm">
+            <h2>Autoriser la publication</h2>
+            <p class="admin-help">
+                Saisissez un jeton GitHub à accès finement limité, avec l’autorisation « Contents: Read and write »
+                sur le seul dépôt <strong>presidentusgmusculation/dimanches</strong>.
+                Il sera utilisé pour cet envoi uniquement et ne sera pas enregistré.
+                Après l’enregistrement, un brouillon de courriel s’ouvrira ; vous devrez cliquer sur « Envoyer » dans votre messagerie.
+            </p>
+            <label for="githubToken">Jeton GitHub</label>
+            <input id="githubToken" type="password" autocomplete="off" required>
+            <div class="notification-actions">
+                <button type="submit">Enregistrer et préparer le courriel</button>
+                <button id="cancelGitHubSave" class="secondary" type="button">Annuler</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script>
+        const storageKey = 'usg_rotation_dimanches_v1';
+        const dataFormat = 'usg-rotation-dimanches';
+        const adminPassword = 'USGmusculation';
+        const adminEmail = 'president.usg.musculation@outlook.fr';
+        const githubOwner = 'presidentusgmusculation';
+        const githubRepository = 'dimanches';
+        const githubBranch = 'main';
+        const githubFilePath = 'data.json';
+        const githubApiUrl = `https://api.github.com/repos/${githubOwner}/${githubRepository}/contents/${githubFilePath}`;
+        const dataUrl = `https://raw.githubusercontent.com/${githubOwner}/${githubRepository}/${githubBranch}/${githubFilePath}?t=${Date.now()}`;
+        const defaultNames = ['Yann', 'Jacky', 'Sarah', 'Dominique', 'Stéphane', 'Claude', 'Madjid', 'Carole'];
+        const dataVersion = 2;
+        const months = [
+            'janvier', 'février', 'mars', 'avril', 'mai', 'juin',
+            'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'
+        ];
+        const guideSteps = [
+            {
+                title: 'Bienvenue',
+                text: 'Ce tour présente les principales étapes : choisir votre prénom, trouver un dimanche, indiquer vos disponibilités, puis publier les changements.'
+            },
+            {
+                title: '1. Choisissez votre prénom',
+                target: '#readerSelect',
+                text: 'Sélectionnez votre prénom dans cette liste. Le prénom n’est pas une authentification : les disponibilités sont visibles par tous.'
+            },
+            {
+                title: '2. Affichez les dimanches souhaités',
+                target: '#yearFilter',
+                text: 'Choisissez une année et un mois pour filtrer les dimanches affichés. Modifier ces filtres ne change pas vos inscriptions.'
+            },
+            {
+                title: '3. Indiquez votre disponibilité',
+                target: '#sundayList .sunday-card',
+                text: 'Pour chaque dimanche, cochez une seule case pour annoncer que vous êtes disponible. Décochez-la si vous ne l’êtes pas.'
+            },
+            {
+                title: '4. Enregistrez et prévenez',
+                target: '[aria-labelledby="shareTitle"]',
+                text: 'Après une modification, le bouton d’enregistrement apparaît ici. Il demande un jeton GitHub, publie les changements, puis prépare un courriel. Vérifiez-le et cliquez sur « Envoyer » dans votre messagerie.'
+            },
+            {
+                title: '5. Gérer les prénoms',
+                target: '.admin-panel summary',
+                text: 'Cette section permet aux administrateurs d’ajouter ou de supprimer un prénom. Le mot de passe protège seulement les actions dans cette page statique.'
+            }
+        ];
+        const sundays = buildSundays();
+        const sundayKeys = new Set(sundays.map(date => date.key));
+        let data = createEmptyData();
+        let selectedName = '';
+        let pendingChanges = [];
+        let lastEmailUrl = '';
+        let baselineData = null;
+        let dataLoaded = false;
+        let hasUnpublishedChanges = false;
+        let legacyDataImported = false;
+        let isPublishing = false;
+        let guideStepIndex = 0;
+
+        function buildSundays() {
+            const dates = [];
+            const current = new Date(2026, 11, 6);
+            const end = new Date(2031, 11, 31);
+            while (current <= end) {
+                if (current.getDay() === 0) {
+                    const year = current.getFullYear();
+                    const month = String(current.getMonth() + 1).padStart(2, '0');
+                    const day = String(current.getDate()).padStart(2, '0');
+                    dates.push({ key: `${year}-${month}-${day}`, date: new Date(current) });
+                }
+                current.setDate(current.getDate() + 1);
+            }
+            return dates;
+        }
+
+        function createEmptyData() {
+            return {
+                format: dataFormat,
+                version: dataVersion,
+                readerNames: [...defaultNames],
+                availability: {}
+            };
+        }
+
+        function cleanNames(names) {
+            if (!Array.isArray(names)) throw new Error('La liste des prénoms du fichier est invalide.');
+            const unique = new Map();
+            names.forEach(name => {
+                if (typeof name !== 'string') return;
+                const clean = name.trim().slice(0, 50);
+                const key = clean.toLocaleLowerCase('fr-FR');
+                if (clean && !unique.has(key)) unique.set(key, clean);
+            });
+            return [...unique.values()];
+        }
+
+        function validateData(value) {
+            if (!value || typeof value !== 'object' || value.format !== dataFormat
+                || ![1, dataVersion].includes(value.version)) {
+                throw new Error('Ce fichier n’est pas un export valide de la rotation des dimanches.');
+            }
+            const readerNames = cleanNames(value.readerNames);
+            if (!readerNames.length) throw new Error('Le fichier doit contenir au moins un prénom.');
+            if (!value.availability || typeof value.availability !== 'object' || Array.isArray(value.availability)) {
+                throw new Error('Les disponibilités du fichier sont invalides.');
+            }
+
+            const allowedNames = new Set(readerNames.map(name => name.toLocaleLowerCase('fr-FR')));
+            const availability = {};
+            Object.entries(value.availability).forEach(([dateKey, slots]) => {
+                if (!sundayKeys.has(dateKey) || !slots) return;
+                let names = [];
+                if (value.version === dataVersion && Array.isArray(slots)) {
+                    names = slots;
+                } else if (value.version === 1 && typeof slots === 'object' && !Array.isArray(slots)) {
+                    names = Object.values(slots).flat();
+                }
+                const normalizedNames = [...new Set(names
+                    .filter(name => typeof name === 'string')
+                    .map(name => name.trim())
+                    .filter(name => allowedNames.has(name.toLocaleLowerCase('fr-FR'))
+                        && readerNames.some(allowed => allowed.toLocaleLowerCase('fr-FR') === name.toLocaleLowerCase('fr-FR'))))];
+                if (normalizedNames.length) availability[dateKey] = normalizedNames;
+            });
+            return {
+                format: dataFormat,
+                version: dataVersion,
+                readerNames,
+                availability
+            };
+        }
+
+        function persist(nextData, message) {
+            try {
+                const validated = validateData(nextData);
+                if (!dataLoaded) throw new Error('Les données GitHub ne sont pas encore chargées.');
+                data = validated;
+                hasUnpublishedChanges = true;
+                document.getElementById('emailFallbackButton').hidden = true;
+                render();
+                setStatus(`${message} Cliquez sur « Enregistrer les modifications et prévenir » pour les partager.`);
+                return true;
+            } catch (error) {
+                setStatus(`Enregistrement impossible : ${error.message}`, true);
+                return false;
+            }
+        }
+
+        function cloneData() {
+            return JSON.parse(JSON.stringify(data));
+        }
+
+        function setStatus(message, isError = false) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.classList.toggle('error', isError);
+        }
+
+        function showGuideStep(index) {
+            document.querySelectorAll('.tour-highlight').forEach(element => element.classList.remove('tour-highlight'));
+            guideStepIndex = index;
+            const step = guideSteps[index];
+            const target = step.target ? document.querySelector(step.target) : null;
+            if (target) {
+                target.classList.add('tour-highlight');
+                target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            document.getElementById('guideProgress').textContent = `Étape ${index + 1} sur ${guideSteps.length}`;
+            document.getElementById('guideTitle').textContent = step.title;
+            document.getElementById('guideText').textContent = step.text;
+            document.getElementById('guidePrevious').disabled = index === 0;
+            document.getElementById('guideNext').textContent =
+                index === guideSteps.length - 1 ? 'Terminer' : 'Suivant';
+        }
+
+        function stableStringify(value) {
+            if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
+            if (value && typeof value === 'object') {
+                return `{${Object.keys(value).sort().map(key =>
+                    `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(',')}}`;
+            }
+            return JSON.stringify(value);
+        }
+
+        function decodeBase64Utf8(value) {
+            const binary = atob(value.replace(/\s/g, ''));
+            const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
+            return new TextDecoder().decode(bytes);
+        }
+
+        function encodeBase64Utf8(value) {
+            const bytes = new TextEncoder().encode(value);
+            const binary = Array.from(bytes, byte => String.fromCharCode(byte)).join('');
+            return btoa(binary);
+        }
+
+        function formatPendingChanges(changes) {
+            const uniqueChanges = new Map();
+            changes.forEach(change => {
+                uniqueChanges.set(JSON.stringify([change.dateKey, change.name, change.action]), change);
+            });
+
+            return [...uniqueChanges.values()]
+                .sort((left, right) =>
+                    left.dateKey.localeCompare(right.dateKey)
+                    || left.name.localeCompare(right.name, 'fr-FR')
+                    || left.action.localeCompare(right.action))
+                .map(change => {
+                    const date = new Date(`${change.dateKey}T12:00:00`);
+                    const dateLabel = date.toLocaleDateString('fr-FR', {
+                        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+                    });
+                    const capitalizedDate = dateLabel.charAt(0).toLocaleUpperCase('fr-FR') + dateLabel.slice(1);
+                    const action = change.action === 'added' ? 'est disponible' : 'n’est plus disponible';
+                    return `${capitalizedDate} : ${change.name} ${action}`;
+                });
+        }
+
+        function buildNotificationBody(changes) {
+            const introduction = 'Bonjour, voici les modifications apportées au planning des dimanches.';
+            const details = formatPendingChanges(changes);
+            return details.length
+                ? `${introduction}\n\n${details.map(detail => `- ${detail}`).join('\n')}`
+                : `${introduction}\n\nLe planning et la liste des prénoms ont été mis à jour.`;
+        }
+
+        function buildEmailUrl(changes) {
+            const subject = encodeURIComponent('Modification planning dimanche');
+            const body = encodeURIComponent(buildNotificationBody(changes));
+            return `mailto:${adminEmail}?subject=${subject}&body=${body}`;
+        }
+
+        function isPristine(dataToCheck) {
+            return dataToCheck.readerNames.length === defaultNames.length
+                && defaultNames.every((name, index) => dataToCheck.readerNames[index] === name)
+                && Object.keys(dataToCheck.availability).length === 0;
+        }
+
+        function hasLegacyChanges(dataToCheck) {
+            return !isPristine(dataToCheck);
+        }
+
+        async function initializeData() {
+            try {
+                const response = await fetch(dataUrl, { cache: 'no-store' });
+                if (!response.ok) throw new Error(`GitHub a répondu ${response.status} (${response.statusText}).`);
+                const remoteData = validateData(await response.json());
+                baselineData = remoteData;
+                data = remoteData;
+
+                let migrationWarning = '';
+                try {
+                    const saved = localStorage.getItem(storageKey);
+                    if (saved) {
+                        const legacyData = validateData(JSON.parse(saved));
+                        if (isPristine(remoteData) && hasLegacyChanges(legacyData)) {
+                            data = legacyData;
+                            hasUnpublishedChanges = true;
+                            legacyDataImported = true;
+                            migrationWarning = ' Anciennes données de ce navigateur chargées en brouillon ; publiez-les pour les transférer sur GitHub.';
+                        } else if (!isPristine(remoteData)) {
+                            migrationWarning = ' Les anciennes données locales ne sont pas utilisées, afin de ne pas remplacer la version GitHub.';
+                        }
+                    }
+                } catch (error) {
+                    migrationWarning = ` Les anciennes données locales n’ont pas pu être importées : ${error.message}`;
+                }
+
+                dataLoaded = true;
+                populateFilters();
+                render();
+                setStatus(`Données chargées depuis GitHub.${migrationWarning}`, Boolean(migrationWarning && !hasUnpublishedChanges));
+            } catch (error) {
+                data = createEmptyData();
+                populateFilters();
+                render();
+                setStatus(`Chargement des données depuis GitHub impossible : ${error.message}`, true);
+            }
+        }
+
+        async function publishData(token, emailWindow) {
+            const button = document.getElementById('saveGitHubButton');
+            button.disabled = true;
+            isPublishing = true;
+            setStatus('Vérification de la version GitHub avant publication…');
+            const emailUrl = buildEmailUrl(pendingChanges);
+
+            try {
+                const headers = {
+                    Accept: 'application/vnd.github+json',
+                    Authorization: `Bearer ${token}`,
+                    'X-GitHub-Api-Version': '2022-11-28'
+                };
+                const currentResponse = await fetch(`${githubApiUrl}?ref=${githubBranch}`, { headers });
+                if (!currentResponse.ok) {
+                    const errorBody = await currentResponse.json().catch(() => ({}));
+                    throw new Error(errorBody.message || `GitHub a répondu ${currentResponse.status}.`);
+                }
+
+                const currentFile = await currentResponse.json();
+                if (!currentFile.content || !currentFile.sha) {
+                    throw new Error('GitHub n’a pas renvoyé le contenu et la version du fichier.');
+                }
+                const currentData = validateData(JSON.parse(decodeBase64Utf8(currentFile.content)));
+                if (stableStringify(currentData) !== stableStringify(baselineData)) {
+                    throw new Error('Une autre version a été publiée depuis le chargement. Vos changements restent dans cet onglet : notez-les avant de recharger, puis réappliquez-les sur la version à jour.');
+                }
+
+                const content = `${JSON.stringify(data, null, 2)}\n`;
+                const updateResponse = await fetch(githubApiUrl, {
+                    method: 'PUT',
+                    headers: { ...headers, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message: 'Mise à jour des inscriptions du dimanche',
+                        content: encodeBase64Utf8(content),
+                        sha: currentFile.sha,
+                        branch: githubBranch
+                    })
+                });
+                if (!updateResponse.ok) {
+                    const errorBody = await updateResponse.json().catch(() => ({}));
+                    throw new Error(errorBody.message || `GitHub a refusé la publication (${updateResponse.status}).`);
+                }
+
+                baselineData = validateData(data);
+                hasUnpublishedChanges = false;
+                let cleanupWarning = '';
+                if (legacyDataImported) {
+                    try {
+                        localStorage.removeItem(storageKey);
+                        legacyDataImported = false;
+                    } catch {
+                        cleanupWarning = ' Les anciennes données importées n’ont pas pu être effacées de ce navigateur.';
+                    }
+                }
+                lastEmailUrl = emailUrl;
+                pendingChanges = [];
+                render();
+                document.getElementById('emailFallbackButton').hidden = false;
+                if (emailWindow && !emailWindow.closed) {
+                    emailWindow.location.href = emailUrl;
+                    setStatus(`Modifications enregistrées sur GitHub. Le brouillon de courriel est ouvert : vérifiez-le puis cliquez sur « Envoyer ».${cleanupWarning}`);
+                } else {
+                    setStatus(`Modifications enregistrées sur GitHub. Cliquez sur « Ouvrir le brouillon du courriel » pour prévenir l’administrateur.${cleanupWarning}`);
+                }
+            } catch (error) {
+                if (emailWindow && !emailWindow.closed) emailWindow.close();
+                setStatus(`Publication impossible : ${error.message}`, true);
+            } finally {
+                isPublishing = false;
+                render();
+            }
+        }
+
+        function populateNameSelects() {
+            const readerSelect = document.getElementById('readerSelect');
+            const removeSelect = document.getElementById('nameToRemove');
+            readerSelect.replaceChildren(new Option('Choisir un prénom', ''));
+            removeSelect.replaceChildren(new Option('Choisir un prénom', ''));
+            data.readerNames.forEach(name => {
+                readerSelect.add(new Option(name, name));
+                removeSelect.add(new Option(name, name));
+            });
+            if (data.readerNames.includes(selectedName)) readerSelect.value = selectedName;
+            else selectedName = '';
+        }
+
+        function populateFilters() {
+            const yearFilter = document.getElementById('yearFilter');
+            const monthFilter = document.getElementById('monthFilter');
+            yearFilter.replaceChildren(new Option('Toutes les années', 'all'));
+            for (let year = 2026; year <= 2031; year++) yearFilter.add(new Option(String(year), String(year)));
+            monthFilter.replaceChildren(new Option('Tous les mois', 'all'));
+            months.forEach((month, index) => monthFilter.add(new Option(month[0].toLocaleUpperCase('fr-FR') + month.slice(1), String(index + 1).padStart(2, '0'))));
+            yearFilter.value = '2026';
+            monthFilter.value = '12';
+        }
+
+        function getVisibleSundays() {
+            const year = document.getElementById('yearFilter').value;
+            const month = document.getElementById('monthFilter').value;
+            return sundays.filter(({ key }) =>
+                (year === 'all' || key.slice(0, 4) === year)
+                && (month === 'all' || key.slice(5, 7) === month));
+        }
+
+        function summarizeSunday(key) {
+            return (data.availability[key] || []).map(name => ({ name, text: name }));
+        }
+
+        function render() {
+            populateNameSelects();
+            const saveButton = document.getElementById('saveGitHubButton');
+            saveButton.hidden = !hasUnpublishedChanges;
+            saveButton.disabled = !dataLoaded || isPublishing;
+            const visibleSundays = getVisibleSundays();
+            const list = document.getElementById('sundayList');
+            document.getElementById('dateCount').textContent =
+                `${sundays.length} dimanches au total · ${visibleSundays.length} affiché(s)`;
+            list.replaceChildren();
+
+            if (!visibleSundays.length) {
+                const empty = document.createElement('p');
+                empty.className = 'empty-state';
+                empty.textContent = 'Aucun dimanche ne correspond à ces filtres.';
+                list.append(empty);
+                return;
+            }
+
+            visibleSundays.forEach(({ key, date }) => {
+                const card = document.createElement('article');
+                card.className = 'sunday-card';
+                const sundayHeading = document.createElement('div');
+                sundayHeading.className = 'sunday-heading';
+                const headingTitle = document.createElement('h2');
+                headingTitle.textContent = date.toLocaleDateString('fr-FR', {
+                    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+                });
+                const dateSummary = document.createElement('div');
+                dateSummary.className = 'date-summary';
+                dateSummary.append(headingTitle);
+                const summaryList = document.createElement('div');
+                summaryList.className = 'availability-summary';
+                const summaries = summarizeSunday(key);
+                if (summaries.length) {
+                    summaries.forEach(summary => {
+                        const pill = document.createElement('span');
+                        pill.className = 'summary-pill';
+                        pill.textContent = summary.text;
+                        summaryList.append(pill);
+                    });
+                } else {
+                    const emptySummary = document.createElement('span');
+                    emptySummary.className = 'summary-empty';
+                    emptySummary.textContent = 'Personne n’est encore annoncé disponible';
+                    summaryList.append(emptySummary);
+                }
+                dateSummary.append(summaryList);
+                sundayHeading.append(dateSummary);
+                card.append(sundayHeading);
+
+                const action = document.createElement('div');
+                action.className = 'availability-action';
+                if (selectedName) {
+                    const label = document.createElement('label');
+                    const checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    checkbox.checked = (data.availability[key] || []).includes(selectedName);
+                    checkbox.setAttribute('aria-label', `Disponibilité de ${selectedName} le ${headingTitle.textContent}`);
+                    checkbox.addEventListener('change', () => toggleAvailability(key));
+                    const labelText = document.createElement('span');
+                    labelText.textContent = `${selectedName} — disponible`;
+                    label.append(checkbox, labelText);
+                    action.append(label);
+                } else {
+                    const hint = document.createElement('span');
+                    hint.className = 'summary-empty';
+                    hint.textContent = 'Choisissez votre prénom ci-dessus pour annoncer votre disponibilité.';
+                    action.append(hint);
+                }
+                card.append(action);
+                list.append(card);
+            });
+        }
+
+        function toggleAvailability(dateKey) {
+            if (!selectedName) return;
+            const nextData = cloneData();
+            const currentNames = nextData.availability[dateKey] ? [...nextData.availability[dateKey]] : [];
+            const nameIndex = currentNames.indexOf(selectedName);
+            const action = nameIndex === -1 ? 'added' : 'removed';
+            if (action === 'added') currentNames.push(selectedName);
+            else currentNames.splice(nameIndex, 1);
+            if (currentNames.length) nextData.availability[dateKey] = currentNames;
+            else delete nextData.availability[dateKey];
+            if (persist(nextData, 'Disponibilité enregistrée en brouillon.')) {
+                pendingChanges.push({ dateKey, name: selectedName, action });
+            }
+        }
+
+        function checkAdminPassword(input) {
+            if (input.value === adminPassword) return true;
+            setStatus('Mot de passe administrateur incorrect.', true);
+            input.focus();
+            return false;
+        }
+
+        document.getElementById('readerSelect').addEventListener('change', event => {
+            selectedName = event.target.value;
+            render();
+        });
+
+        document.getElementById('yearFilter').addEventListener('change', render);
+        document.getElementById('monthFilter').addEventListener('change', render);
+
+        document.getElementById('addNameForm').addEventListener('submit', event => {
+            event.preventDefault();
+            const nameInput = document.getElementById('newName');
+            const passwordInput = document.getElementById('addPassword');
+            if (!checkAdminPassword(passwordInput)) return;
+            const name = nameInput.value.trim();
+            if (!name) {
+                setStatus('Saisissez un prénom.', true);
+                nameInput.focus();
+                return;
+            }
+            if (data.readerNames.some(existing => existing.toLocaleLowerCase('fr-FR') === name.toLocaleLowerCase('fr-FR'))) {
+                setStatus('Ce prénom est déjà dans la liste.', true);
+                nameInput.focus();
+                return;
+            }
+            const nextData = cloneData();
+            nextData.readerNames.push(name);
+            if (persist(nextData, `Le prénom « ${name} » a été ajouté à la liste.`)) {
+                event.target.reset();
+            }
+        });
+
+        document.getElementById('removeNameForm').addEventListener('submit', event => {
+            event.preventDefault();
+            const nameInput = document.getElementById('nameToRemove');
+            const passwordInput = document.getElementById('removePassword');
+            if (!checkAdminPassword(passwordInput)) return;
+            const name = nameInput.value;
+            if (!name) {
+                setStatus('Choisissez le prénom à supprimer.', true);
+                nameInput.focus();
+                return;
+            }
+            if (data.readerNames.length <= 1) {
+                setStatus('La liste doit conserver au moins un prénom.', true);
+                return;
+            }
+            const signupCount = Object.values(data.availability)
+                .filter(names => names.includes(name)).length;
+            const confirmation = signupCount
+                ? `Supprimer « ${name} » et ses annonces sur ${signupCount} dimanche(s) ?`
+                : `Supprimer « ${name} » de la liste ?`;
+            if (!window.confirm(confirmation)) return;
+
+            const nextData = cloneData();
+            nextData.readerNames = nextData.readerNames.filter(existing => existing !== name);
+            const removedChanges = [];
+            Object.keys(nextData.availability).forEach(dateKey => {
+                if (nextData.availability[dateKey].includes(name)) {
+                    removedChanges.push({ dateKey, name, action: 'removed' });
+                    nextData.availability[dateKey] =
+                        nextData.availability[dateKey].filter(existing => existing !== name);
+                    if (!nextData.availability[dateKey].length) delete nextData.availability[dateKey];
+                }
+            });
+            if (persist(nextData, `Le prénom « ${name} » et ses disponibilités ont été supprimés.`)) {
+                pendingChanges.push(...removedChanges);
+                event.target.reset();
+                if (selectedName === name) {
+                    selectedName = '';
+                    render();
+                }
+            }
+        });
+
+        document.getElementById('saveGitHubButton').addEventListener('click', () => {
+            document.getElementById('githubTokenDialog').showModal();
+            document.getElementById('githubToken').focus();
+        });
+
+        document.getElementById('startGuideButton').addEventListener('click', () => {
+            document.getElementById('guideDialog').showModal();
+            showGuideStep(0);
+        });
+
+        document.getElementById('forceRefreshButton').addEventListener('click', () => {
+            if (isPublishing) {
+                setStatus('Publication en cours ; attendez sa confirmation avant d’actualiser.', true);
+                return;
+            }
+            if (hasUnpublishedChanges
+                && !window.confirm('Des modifications ne sont pas encore publiées. Actualiser maintenant les effacera. Continuer ?')) {
+                return;
+            }
+
+            const refreshUrl = new URL(window.location.href);
+            refreshUrl.searchParams.set('force-refresh', String(Date.now()));
+            window.location.replace(refreshUrl.href);
+        });
+
+        document.getElementById('guidePrevious').addEventListener('click', () => {
+            if (guideStepIndex > 0) showGuideStep(guideStepIndex - 1);
+        });
+
+        document.getElementById('guideNext').addEventListener('click', () => {
+            if (guideStepIndex < guideSteps.length - 1) showGuideStep(guideStepIndex + 1);
+            else document.getElementById('guideDialog').close();
+        });
+
+        document.getElementById('guideClose').addEventListener('click', () => {
+            document.getElementById('guideDialog').close();
+        });
+
+        document.getElementById('guideDialog').addEventListener('close', () => {
+            document.querySelectorAll('.tour-highlight').forEach(element => element.classList.remove('tour-highlight'));
+        });
+
+        document.getElementById('emailFallbackButton').addEventListener('click', () => {
+            if (lastEmailUrl) window.location.href = lastEmailUrl;
+        });
+
+        document.getElementById('cancelGitHubSave').addEventListener('click', () => {
+            document.getElementById('githubTokenDialog').close();
+        });
+
+        document.getElementById('githubTokenForm').addEventListener('submit', event => {
+            event.preventDefault();
+            const tokenInput = document.getElementById('githubToken');
+            const token = tokenInput.value.trim();
+            tokenInput.value = '';
+            document.getElementById('githubTokenDialog').close();
+            const emailWindow = window.open('about:blank', '_blank');
+            if (emailWindow) {
+                emailWindow.document.title = 'Préparation du courriel';
+                emailWindow.document.body.textContent = 'Enregistrement en cours sur GitHub…';
+            }
+            publishData(token, emailWindow);
+        });
+
+        populateFilters();
+        initializeData();
+    </script>
+</body>
+</html>
