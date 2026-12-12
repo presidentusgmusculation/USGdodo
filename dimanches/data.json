@@ -1,0 +1,48 @@
+{
+  "format": "usg-rotation-dimanches",
+  "version": 2,
+  "readerNames": [
+    "Yann",
+    "Jacky",
+    "Sarah",
+    "Dominique",
+    "Stéphane",
+    "Claude",
+    "Madjid",
+    "Carole",
+    "Antoine"
+  ],
+  "availability": {
+    "2026-12-06": [
+      "Dominique",
+      "Stéphane"
+    ],
+    "2026-12-13": [
+      "Yann",
+      "Stéphane"
+    ],
+    "2026-12-20": [
+      "Dominique"
+    ],
+    "2026-12-27": [
+      "Yann",
+      "Stéphane"
+    ],
+    "2027-01-31": [
+      "Dominique",
+      "Carole"
+    ],
+    "2027-03-07": [
+      "Dominique"
+    ],
+    "2027-01-10": [
+      "Antoine"
+    ],
+    "2027-01-03": [
+      "Sarah"
+    ],
+    "2027-02-07": [
+      "Yann"
+    ]
+  }
+}
