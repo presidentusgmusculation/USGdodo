@@ -29,4 +29,8 @@ Ouvrez ensuite `http://localhost:8000/` dans le navigateur.
 
 Les lectures et écritures des applications sont regroupées dans `presidentusgmusculation/USGdodo` : la main courante utilise `structureglobale/main-courante/journal.json`, la rotation des dimanches utilise `dimanches/data.json`, et le planning utilise `planning-coach/data/planning.json`. La publication du planning enregistre aussi sa page dans `planning-coach/index.html`. Les fonctions d’écriture nécessitent un jeton GitHub ayant les permissions adaptées sur `USGdodo`.
 
+Depuis le portail, le président peut ajouter des liens PDF aux sections « Réunions », « Documents du C.A. », « Documents utiles », « Documents Cadres » et « Documents coachs ». Les fichiers doivent d’abord être ajoutés à `documentsUSG`; les liens sont enregistrés dans `structureglobale/documents-ca.json` avec un jeton GitHub autorisé à modifier le contenu du dépôt.
+
+Les espaces affichent la date de leur dernière mise à jour. Les ajouts faits depuis le portail mettent cette date à jour directement; les changements poussés sur GitHub sont suivis par l’action `.github/workflows/update-space-dates.yml`, qui nécessite l’autorisation `contents: write` pour le dépôt.
+
 Le portail statique masque certains contenus selon le profil, mais cette vérification dans le navigateur ne constitue pas une protection réelle. Toute donnée ou tout document publié sur un site public reste accessible par son URL directe.

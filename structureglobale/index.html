@@ -237,6 +237,26 @@
       text-transform: uppercase;
     }
 
+    .page-heading-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .page-heading-row h1 { margin-bottom: 10px; }
+    .space-update-date {
+      flex: 0 0 auto;
+      margin: 3px 0 10px;
+      padding: 9px 12px;
+      border: 1px solid #ffffff70;
+      border-radius: 8px;
+      background: #ffffff18;
+      color: #fff;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
     main h1 { margin-bottom: 10px; color: #fff; font-size: clamp(26px, 4vw, 36px); }
     .page-description { max-width: 660px; margin-bottom: 28px; color: #f0dadd; line-height: 1.6; }
 
@@ -289,6 +309,22 @@
 
     .doc-link:hover { background: #f5f9fc; }
     .doc-link span:last-child { color: var(--muted); font-size: 12px; }
+    .document-manager { margin-top: 16px; }
+    .document-manager-form { display: grid; gap: 12px; margin-top: 12px; }
+    .document-manager-form label { margin-bottom: 0; }
+    .document-manager-form input { margin-top: 6px; }
+    .document-manager-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .document-manager-actions button {
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--navy);
+    }
+    .document-manager-actions button[type="submit"] { background: var(--blue); color: #fff; }
+    .document-manager-status { min-height: 20px; font-size: 14px; }
+    .document-manager-status.error { color: #b42318; }
+    .document-manager-status.success { color: #067647; }
     .prototype-label { color: #f0dadd; font-size: 12px; }
     @media (max-width: 700px) {
       .workspace { grid-template-columns: 1fr; gap: 24px; padding: 24px 18px 48px; }
@@ -302,6 +338,8 @@
       .sidebar-label { margin-left: 0; }
       .login-card { padding: 28px 22px; }
       .topbar { padding-right: 16px; padding-left: 16px; }
+      .page-heading-row { flex-direction: column; gap: 0; }
+      .space-update-date { margin-top: 0; }
     }
   </style>
 </head>
@@ -434,6 +472,7 @@
           },
           {
             title: "Documents utiles",
+            documentGroup: "coachDocumentsUtiles",
             links: [
               {
                 href: "../documentsUSG/cerfa_15699-01.pdf",
@@ -458,7 +497,8 @@
           {
             title: "Documents Cadres",
             link: "../documentsUSG/Proc%C3%A9dure%20logique%20pour%20achat.pdf",
-            linkLabel: "Procédure logique pour achat (PDF)"
+            linkLabel: "Procédure logique pour achat (PDF)",
+            documentGroup: "coachDocumentsCadres"
           },
           {
             title: "Documents coachs",
@@ -469,7 +509,8 @@
               },
               "Documents techniques"
             ],
-            subsections: ["Notes internes"]
+            subsections: ["Notes internes"],
+            documentGroup: "coachDocuments"
           }
         ]
       },
@@ -482,6 +523,7 @@
           {
             title: "Réunions",
             text: "Consultez les procès-verbaux et comptes rendus de réunion.",
+            documentGroup: "reunions",
             links: [
               {
                 href: "../documentsUSG/PROCES%20VERBAL%20AG%202024-2025.pdf",
@@ -499,7 +541,11 @@
             link: "../dimanches/",
             linkLabel: "Rotation des dimanches"
           },
-          { title: "Documents du C.A.", documents: ["Ordre du jour", "Compte rendu de réunion"] }
+          {
+            title: "Documents du C.A.",
+            text: "Consultez les documents de travail du conseil d’administration.",
+            documentGroup: "ca"
+          }
         ]
       },
       {
@@ -536,6 +582,308 @@
     const pageContent = document.querySelector("#page-content");
     let activeProfile = null;
     let activePageId = "accueil";
+    const MANAGED_DOCUMENT_GROUPS = [
+      "reunions",
+      "ca",
+      "coachDocumentsUtiles",
+      "coachDocumentsCadres",
+      "coachDocuments"
+    ];
+    const SPACE_UPDATE_IDS = ["benevoles", "coachs", "ca", "administration"];
+    let managedDocuments = {
+      reunions: [],
+      ca: [],
+      coachDocumentsUtiles: [],
+      coachDocumentsCadres: [],
+      coachDocuments: [],
+      lastUpdated: {
+        benevoles: null,
+        coachs: null,
+        ca: null,
+        administration: null
+      }
+    };
+    let managedDocumentsLoadAttempted = false;
+    let managedDocumentsLoaded = false;
+    let managedDocumentsError = "";
+    const MANAGED_DOCUMENTS_PATH = "structureglobale/documents-ca.json";
+    const GITHUB_OWNER = "presidentusgmusculation";
+    const GITHUB_REPO = "USGdodo";
+    const TOKEN_STORAGE_KEY = "muscu-github-token";
+
+    function isValidManagedDocument(entry) {
+      return entry &&
+        typeof entry.title === "string" &&
+        entry.title.trim().length > 0 &&
+        typeof entry.file === "string" &&
+        entry.file === entry.file.trim() &&
+        !/[\\/]/.test(entry.file) &&
+        entry.file.toLowerCase().endsWith(".pdf");
+    }
+
+    function normalizeManagedDocuments(data) {
+      if (!data || !Array.isArray(data.reunions) || !Array.isArray(data.ca)) {
+        throw new Error("Le fichier de liens de documents est invalide.");
+      }
+      const groups = {};
+      MANAGED_DOCUMENT_GROUPS.forEach((group) => {
+        const entries = data[group] === undefined ? [] : data[group];
+        if (!Array.isArray(entries) || !entries.every(isValidManagedDocument)) {
+          throw new Error("Le fichier de liens de documents est invalide.");
+        }
+        groups[group] = entries;
+      });
+      groups.lastUpdated = {};
+      SPACE_UPDATE_IDS.forEach((spaceId) => {
+        const date = data.lastUpdated && data.lastUpdated[spaceId];
+        groups.lastUpdated[spaceId] =
+          typeof date === "string" && !Number.isNaN(Date.parse(date)) ? date : null;
+      });
+      return groups;
+    }
+
+    async function loadManagedDocuments() {
+      const response = await fetch("documents-ca.json", { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error(`Impossible de charger les liens de documents (${response.status}).`);
+      }
+      managedDocuments = normalizeManagedDocuments(await response.json());
+      managedDocumentsLoaded = true;
+      managedDocumentsError = "";
+    }
+
+    function utf8ToBase64(value) {
+      const bytes = new TextEncoder().encode(value);
+      let binary = "";
+      bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+      return btoa(binary);
+    }
+
+    function base64ToUtf8(value) {
+      const binary = atob(value);
+      const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
+    async function saveManagedDocument(group, newDocument) {
+      if (!MANAGED_DOCUMENT_GROUPS.includes(group)) {
+        throw new Error("Section de documents inconnue.");
+      }
+      const token = sessionStorage.getItem(TOKEN_STORAGE_KEY);
+      if (!token) throw new Error("Saisissez un jeton GitHub pour enregistrer ce lien.");
+
+      const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${MANAGED_DOCUMENTS_PATH}`;
+      const headers = {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${token}`,
+        "X-GitHub-Api-Version": "2022-11-28"
+      };
+      const fileUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/documentsUSG/${encodeURIComponent(newDocument.file)}`;
+      const fileResponse = await fetch(fileUrl, { headers });
+      if (fileResponse.status === 404) {
+        throw new Error("Fichier introuvable dans documentsUSG sur GitHub.");
+      }
+      if (!fileResponse.ok) {
+        const detail = await fileResponse.json().catch(() => ({}));
+        throw new Error(detail.message || `Erreur GitHub (${fileResponse.status}).`);
+      }
+      const fileMetadata = await fileResponse.json();
+      if (fileMetadata.type !== "file") {
+        throw new Error("Le chemin indiqué ne correspond pas à un fichier de documentsUSG.");
+      }
+
+      const latestResponse = await fetch(apiUrl, { headers });
+      let latest = null;
+      if (latestResponse.ok) {
+        latest = await latestResponse.json();
+      } else if (latestResponse.status !== 404) {
+        const detail = await latestResponse.json().catch(() => ({}));
+        throw new Error(detail.message || `Erreur GitHub (${latestResponse.status}).`);
+      }
+
+      const latestData = normalizeManagedDocuments(latest
+        ? JSON.parse(base64ToUtf8(latest.content.replace(/\n/g, "")))
+        : { reunions: [], ca: [] });
+      latestData[group] = [...latestData[group], newDocument];
+      const updatedSpace = group === "reunions" || group === "ca" ? "ca" : "coachs";
+      latestData.lastUpdated[updatedSpace] = new Date().toISOString();
+
+      const saveResponse = await fetch(apiUrl, {
+        method: "PUT",
+        headers: { ...headers, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: "Add managed document link",
+          content: utf8ToBase64(JSON.stringify(latestData, null, 2)),
+          ...(latest ? { sha: latest.sha } : {})
+        })
+      });
+      if (!saveResponse.ok) {
+        const detail = await saveResponse.json().catch(() => ({}));
+        throw new Error(detail.message || `Erreur GitHub (${saveResponse.status}).`);
+      }
+      managedDocuments = latestData;
+      managedDocumentsLoaded = true;
+      managedDocumentsError = "";
+    }
+
+    function renderManagedDocuments(section, group) {
+      const manager = document.createElement("div");
+      manager.className = "document-manager";
+
+      if (!managedDocumentsLoaded) {
+        const status = document.createElement("p");
+        status.className = "document-manager-status error";
+        status.textContent = managedDocumentsError || "Chargement des liens de documents…";
+        manager.append(status);
+      } else if (managedDocuments[group].length) {
+        const list = document.createElement("div");
+        list.className = "doc-list";
+        managedDocuments[group].forEach(({ title, file }) => {
+          const link = document.createElement("a");
+          link.className = "doc-link";
+          link.href = `../documentsUSG/${encodeURIComponent(file)}`;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          const linkTitle = document.createElement("span");
+          linkTitle.textContent = title;
+          const format = document.createElement("span");
+          format.textContent = "PDF";
+          link.append(linkTitle, format);
+          list.append(link);
+        });
+        manager.append(list);
+      } else {
+        const emptyNote = document.createElement("p");
+        emptyNote.className = "empty-note";
+        emptyNote.textContent = "Aucun document ajouté.";
+        manager.append(emptyNote);
+      }
+
+      if (activeProfile === "president") {
+        const addButton = document.createElement("button");
+        addButton.className = "back-to-section-button";
+        addButton.type = "button";
+        addButton.textContent = "Ajouter un document";
+        addButton.disabled = !managedDocumentsLoaded;
+        manager.append(addButton);
+
+        addButton.addEventListener("click", () => {
+          if (manager.querySelector("form")) return;
+          addButton.hidden = true;
+
+          const form = document.createElement("form");
+          form.className = "document-manager-form";
+          const titleLabel = document.createElement("label");
+          titleLabel.textContent = "Titre du document";
+          const titleInput = document.createElement("input");
+          titleInput.name = "title";
+          titleInput.required = true;
+          titleInput.maxLength = 120;
+          titleLabel.append(titleInput);
+
+          const fileLabel = document.createElement("label");
+          fileLabel.textContent = "Nom du fichier PDF dans documentsUSG";
+          const fileInput = document.createElement("input");
+          fileInput.name = "file";
+          fileInput.type = "text";
+          fileInput.required = true;
+          fileInput.autocomplete = "off";
+          fileInput.placeholder = "ex. compte-rendu.pdf";
+          fileLabel.append(fileInput);
+
+          const hint = document.createElement("p");
+          hint.className = "empty-note";
+          hint.textContent = "Le fichier PDF doit déjà être présent dans documentsUSG sur GitHub.";
+
+          const tokenLabel = document.createElement("label");
+          tokenLabel.textContent = "Jeton GitHub (pour enregistrer)";
+          const tokenInput = document.createElement("input");
+          tokenInput.type = "password";
+          tokenInput.autocomplete = "off";
+          tokenInput.placeholder = sessionStorage.getItem(TOKEN_STORAGE_KEY)
+            ? "Laisser vide pour réutiliser le jeton de cette session"
+            : "Jeton à accès limité au dépôt USGdodo";
+          tokenLabel.append(tokenInput);
+
+          const status = document.createElement("p");
+          status.className = "document-manager-status";
+          status.setAttribute("role", "status");
+          status.setAttribute("aria-live", "polite");
+
+          const actions = document.createElement("div");
+          actions.className = "document-manager-actions";
+          const submit = document.createElement("button");
+          submit.type = "submit";
+          submit.textContent = "Créer le lien";
+          const cancel = document.createElement("button");
+          cancel.type = "button";
+          cancel.textContent = "Annuler";
+          actions.append(submit, cancel);
+          form.append(titleLabel, fileLabel, hint, tokenLabel, actions, status);
+          manager.append(form);
+          titleInput.focus();
+
+          cancel.addEventListener("click", () => {
+            form.remove();
+            addButton.hidden = false;
+          });
+
+          form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const title = titleInput.value.trim();
+            const file = fileInput.value.trim();
+            if (!title || !isValidManagedDocument({ title, file })) {
+              status.className = "document-manager-status error";
+              status.textContent = "Saisissez un titre et un nom de fichier PDF valide, sans chemin de dossier.";
+              return;
+            }
+
+            const token = tokenInput.value.trim();
+            if (token) sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
+            tokenInput.value = "";
+            if (!sessionStorage.getItem(TOKEN_STORAGE_KEY)) {
+              status.className = "document-manager-status error";
+              status.textContent = "Un jeton GitHub est nécessaire pour enregistrer le lien.";
+              tokenInput.focus();
+              return;
+            }
+
+            submit.disabled = true;
+            status.className = "document-manager-status";
+            status.textContent = "Vérification du document et enregistrement dans GitHub…";
+            try {
+              await saveManagedDocument(group, { title, file });
+              const currentPage = activePageId;
+              renderPage(currentPage);
+            } catch (error) {
+              status.className = "document-manager-status error";
+              status.textContent = error.message;
+              submit.disabled = false;
+            }
+          });
+        });
+      }
+
+      section.append(manager);
+    }
+
+    function formatSpaceUpdateDate(spaceId) {
+      if (!managedDocumentsLoaded) return managedDocumentsError ? "Indisponible" : "Chargement…";
+      const value = managedDocuments.lastUpdated[spaceId];
+      if (!value) return "Non renseignée";
+
+      const parts = new Intl.DateTimeFormat("fr-FR", {
+        day: "2-digit",
+        month: "numeric",
+        year: "numeric",
+        timeZone: "Europe/Paris"
+      }).formatToParts(new Date(value));
+      const day = parts.find((part) => part.type === "day").value;
+      const month = Number(parts.find((part) => part.type === "month").value);
+      const year = parts.find((part) => part.type === "year").value;
+      const monthLabels = ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Août", "Sep", "Oct", "Nov", "Déc"];
+      return `${day} ${monthLabels[month - 1]} ${year}`;
+    }
 
     function populateVolunteerOptions() {
       const currentName = volunteerName.value;
@@ -625,6 +973,27 @@
       const page = pages.find((item) => item.id === pageId && item.access.includes(activeProfile));
       if (!page) return;
       activePageId = page.id;
+      const pageNeedsManagedData =
+        SPACE_UPDATE_IDS.includes(page.id) || page.cards.some((card) => card.documentGroup);
+      if (pageNeedsManagedData && !managedDocumentsLoadAttempted) {
+        managedDocumentsLoadAttempted = true;
+        loadManagedDocuments()
+          .then(() => {
+            const activePage = pages.find((item) => item.id === activePageId);
+            if (activeProfile && activePage &&
+                (SPACE_UPDATE_IDS.includes(activePage.id) || activePage.cards.some((card) => card.documentGroup))) {
+              renderPage(activePageId);
+            }
+          })
+          .catch((error) => {
+            managedDocumentsError = error.message;
+            const activePage = pages.find((item) => item.id === activePageId);
+            if (activeProfile && activePage &&
+                (SPACE_UPDATE_IDS.includes(activePage.id) || activePage.cards.some((card) => card.documentGroup))) {
+              renderPage(activePageId);
+            }
+          });
+      }
       navigation.replaceChildren();
 
       pages.filter((item) => item.access.includes(activeProfile)).forEach((item) => {
@@ -643,10 +1012,19 @@
       eyebrow.textContent = "Espace associatif";
       const heading = document.createElement("h1");
       heading.textContent = page.title;
+      const headingRow = document.createElement("div");
+      headingRow.className = "page-heading-row";
+      headingRow.append(heading);
+      if (SPACE_UPDATE_IDS.includes(page.id)) {
+        const updateDate = document.createElement("p");
+        updateDate.className = "space-update-date";
+        updateDate.textContent = `Date de dernière mise à jour : ${formatSpaceUpdateDate(page.id)}`;
+        headingRow.append(updateDate);
+      }
       const description = document.createElement("p");
       description.className = "page-description";
       description.textContent = page.description;
-      pageContent.append(eyebrow, heading, description);
+      pageContent.append(eyebrow, headingRow, description);
 
       page.cards.filter((card) => !card.access || card.access.includes(activeProfile)).forEach((card) => {
         const section = document.createElement("section");
@@ -771,6 +1149,14 @@
             link.textContent = label;
             section.append(link);
           });
+          if (card.documentGroup) renderManagedDocuments(section, card.documentGroup);
+        } else if (card.documentGroup) {
+          if (card.text) {
+            const text = document.createElement("p");
+            text.textContent = card.text;
+            section.append(text);
+          }
+          renderManagedDocuments(section, card.documentGroup);
         } else if (card.documents) {
           const note = document.createElement("p");
           note.className = "empty-note";
@@ -816,6 +1202,7 @@
             emptyNote.textContent = "Aucun document pour le moment.";
             section.append(heading, emptyNote);
           });
+          if (card.documentGroup) renderManagedDocuments(section, card.documentGroup);
         } else {
           const cardText = isPresidentHomeCard
             ? ""
