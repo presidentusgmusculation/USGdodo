@@ -23,7 +23,7 @@
 
     body { margin: 0; min-height: 100vh; }
 
-    button, input, select { font: inherit; }
+    button, input, select, textarea { font: inherit; }
 
     button { cursor: pointer; }
 
@@ -86,7 +86,7 @@
       font-weight: 650;
     }
 
-    input, select {
+    input, select, textarea {
       width: 100%;
       min-height: 46px;
       padding: 10px 12px;
@@ -96,7 +96,7 @@
       color: #17283b;
     }
 
-    input:focus, select:focus, button:focus-visible, a:focus-visible {
+    input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible {
       outline: 3px solid #78b9ee;
       outline-offset: 2px;
     }
@@ -312,7 +312,7 @@
     .document-manager { margin-top: 16px; }
     .document-manager-form { display: grid; gap: 12px; margin-top: 12px; }
     .document-manager-form label { margin-bottom: 0; }
-    .document-manager-form input { margin-top: 6px; }
+    .document-manager-form input, .document-manager-form select { margin-top: 6px; }
     .document-manager-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .document-manager-actions button {
       padding: 9px 12px;
@@ -325,6 +325,27 @@
     .document-manager-status { min-height: 20px; font-size: 14px; }
     .document-manager-status.error { color: #b42318; }
     .document-manager-status.success { color: #067647; }
+    .journal-form { display: grid; gap: 12px; margin-top: 16px; }
+    .journal-form label { margin-bottom: 0; }
+    .journal-form input, .journal-form select, .journal-form textarea { margin-top: 6px; }
+    .journal-form textarea { min-height: 100px; resize: vertical; }
+    .journal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .journal-actions button {
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--navy);
+    }
+    .journal-actions button[type="submit"] { background: var(--blue); color: white; }
+    .journal-topic { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 18px; }
+    .journal-topic h3 { margin: 0 0 6px; color: var(--navy); }
+    .journal-meta { font-size: 13px; color: var(--muted); }
+    .journal-message { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .journal-reply { border-left: 3px solid var(--line); margin: 16px 0 0 12px; padding-left: 14px; }
+    .journal-status { margin-top: 12px; }
+    .content-card .journal-status.error { color: #b42318; }
+    .content-card .journal-status.success { color: #067647; }
     .prototype-label { color: #f0dadd; font-size: 12px; }
     @media (max-width: 700px) {
       .workspace { grid-template-columns: 1fr; gap: 24px; padding: 24px 18px 48px; }
@@ -437,6 +458,13 @@
         ]
       },
       {
+        id: "journal",
+        title: "Journal de bord",
+        access: ["president", "coachs", "ca", "benevoles"],
+        description: "Échangez autour de sujets et répondez aux messages de l’association.",
+        cards: []
+      },
+      {
         id: "benevoles",
         title: "Espace bénévoles",
         access: ["president", "benevoles"],
@@ -453,7 +481,11 @@
               }
             ]
           },
-          { title: "Documents utiles", documents: ["Consignes bénévoles", "Planning des événements"] }
+          {
+            title: "Documents utiles",
+            documents: ["Consignes bénévoles", "Planning des événements"],
+            documentGroup: "benevoleDocumentsUtiles"
+          }
         ]
       },
       {
@@ -585,6 +617,7 @@
     const MANAGED_DOCUMENT_GROUPS = [
       "reunions",
       "ca",
+      "benevoleDocumentsUtiles",
       "coachDocumentsUtiles",
       "coachDocumentsCadres",
       "coachDocuments"
@@ -593,6 +626,7 @@
     let managedDocuments = {
       reunions: [],
       ca: [],
+      benevoleDocumentsUtiles: [],
       coachDocumentsUtiles: [],
       coachDocumentsCadres: [],
       coachDocuments: [],
@@ -652,6 +686,30 @@
       managedDocumentsError = "";
     }
 
+    async function loadAvailableDocuments(token) {
+      const url = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/documentsUSG`;
+      const headers = {
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        ...(token ? { Authorization: `Bearer ${token}` } : {})
+      };
+      const response = await fetch(url, { headers, cache: "no-store" });
+      if (!response.ok) {
+        throw new Error(`Impossible de charger les fichiers depuis GitHub (${response.status}).`);
+      }
+      const entries = await response.json();
+      if (!Array.isArray(entries)) {
+        throw new Error("La liste des fichiers reçue de GitHub est invalide.");
+      }
+      if (entries.length >= 1000) {
+        throw new Error("Le dossier contient trop de fichiers pour afficher une liste complète.");
+      }
+      return entries
+        .filter((entry) => entry.type === "file" && isValidManagedDocument({ title: "PDF", file: entry.name }))
+        .map((entry) => entry.name)
+        .sort((a, b) => a.localeCompare(b, "fr", { sensitivity: "base" }));
+    }
+
     function utf8ToBase64(value) {
       const bytes = new TextEncoder().encode(value);
       let binary = "";
@@ -705,7 +763,9 @@
         ? JSON.parse(base64ToUtf8(latest.content.replace(/\n/g, "")))
         : { reunions: [], ca: [] });
       latestData[group] = [...latestData[group], newDocument];
-      const updatedSpace = group === "reunions" || group === "ca" ? "ca" : "coachs";
+      const updatedSpace = group === "reunions" || group === "ca"
+        ? "ca"
+        : group === "benevoleDocumentsUtiles" ? "benevoles" : "coachs";
       latestData.lastUpdated[updatedSpace] = new Date().toISOString();
 
       const saveResponse = await fetch(apiUrl, {
@@ -782,18 +842,29 @@
           titleLabel.append(titleInput);
 
           const fileLabel = document.createElement("label");
-          fileLabel.textContent = "Nom du fichier PDF dans documentsUSG";
-          const fileInput = document.createElement("input");
+          fileLabel.textContent = "Fichier PDF dans documentsUSG";
+          const fileInput = document.createElement("select");
           fileInput.name = "file";
-          fileInput.type = "text";
           fileInput.required = true;
-          fileInput.autocomplete = "off";
-          fileInput.placeholder = "ex. compte-rendu.pdf";
+          fileInput.disabled = true;
+          const filePlaceholder = document.createElement("option");
+          filePlaceholder.value = "";
+          filePlaceholder.textContent = "Chargement des fichiers…";
+          fileInput.append(filePlaceholder);
           fileLabel.append(fileInput);
 
           const hint = document.createElement("p");
           hint.className = "empty-note";
           hint.textContent = "Le fichier PDF doit déjà être présent dans documentsUSG sur GitHub.";
+
+          const filesStatus = document.createElement("p");
+          filesStatus.className = "document-manager-status";
+          filesStatus.setAttribute("role", "status");
+          const retryFiles = document.createElement("button");
+          retryFiles.type = "button";
+          retryFiles.className = "back-to-section-button";
+          retryFiles.textContent = "Actualiser la liste des fichiers";
+          retryFiles.hidden = true;
 
           const tokenLabel = document.createElement("label");
           tokenLabel.textContent = "Jeton GitHub (pour enregistrer)";
@@ -819,9 +890,45 @@
           cancel.type = "button";
           cancel.textContent = "Annuler";
           actions.append(submit, cancel);
-          form.append(titleLabel, fileLabel, hint, tokenLabel, actions, status);
+          form.append(titleLabel, fileLabel, hint, filesStatus, retryFiles, tokenLabel, actions, status);
           manager.append(form);
           titleInput.focus();
+
+          async function refreshFiles() {
+            fileInput.disabled = true;
+            submit.disabled = true;
+            retryFiles.disabled = true;
+            filesStatus.className = "document-manager-status";
+            filesStatus.textContent = "Chargement des fichiers depuis GitHub…";
+            try {
+              const files = await loadAvailableDocuments(
+                tokenInput.value.trim() || sessionStorage.getItem(TOKEN_STORAGE_KEY)
+              );
+              fileInput.replaceChildren();
+              const placeholder = document.createElement("option");
+              placeholder.value = "";
+              placeholder.textContent = files.length ? "Choisissez un fichier PDF" : "Aucun fichier PDF disponible";
+              fileInput.append(placeholder);
+              files.forEach((file) => {
+                const option = document.createElement("option");
+                option.value = file;
+                option.textContent = file;
+                fileInput.append(option);
+              });
+              fileInput.disabled = files.length === 0;
+              submit.disabled = files.length === 0;
+              filesStatus.textContent = files.length ? "" : "Aucun PDF trouvé dans documentsUSG sur GitHub.";
+            } catch (error) {
+              filesStatus.className = "document-manager-status error";
+              filesStatus.textContent = `${error.message} Vous pouvez renseigner votre jeton puis actualiser la liste.`;
+            } finally {
+              retryFiles.hidden = false;
+              retryFiles.disabled = false;
+            }
+          }
+
+          retryFiles.addEventListener("click", refreshFiles);
+          refreshFiles();
 
           cancel.addEventListener("click", () => {
             form.remove();
@@ -834,7 +941,7 @@
             const file = fileInput.value.trim();
             if (!title || !isValidManagedDocument({ title, file })) {
               status.className = "document-manager-status error";
-              status.textContent = "Saisissez un titre et un nom de fichier PDF valide, sans chemin de dossier.";
+              status.textContent = "Saisissez un titre et choisissez un fichier PDF.";
               return;
             }
 
@@ -849,6 +956,7 @@
             }
 
             submit.disabled = true;
+            retryFiles.disabled = true;
             status.className = "document-manager-status";
             status.textContent = "Vérification du document et enregistrement dans GitHub…";
             try {
@@ -859,6 +967,7 @@
               status.className = "document-manager-status error";
               status.textContent = error.message;
               submit.disabled = false;
+              retryFiles.disabled = false;
             }
           });
         });
@@ -1150,7 +1259,7 @@
             section.append(link);
           });
           if (card.documentGroup) renderManagedDocuments(section, card.documentGroup);
-        } else if (card.documentGroup) {
+        } else if (card.documentGroup && !(activePageId === "benevoles" && card.documents)) {
           if (card.text) {
             const text = document.createElement("p");
             text.textContent = card.text;
@@ -1217,6 +1326,8 @@
         }
         pageContent.append(section);
       });
+
+      if (page.id === "journal") renderSharedJournal(pageContent);
 
       const prototypeLabel = document.createElement("p");
       prototypeLabel.className = "prototype-label";
@@ -1289,5 +1400,6 @@
       window.history.replaceState(null, "", window.location.pathname);
     }
   </script>
+  <script src="journal-bord.js"></script>
 </body>
 </html>
