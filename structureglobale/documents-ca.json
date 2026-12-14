@@ -1,13 +1,19 @@
 {
-  "reunions": [],
+  "reunions": [
+    {
+      "title": "Réunion C.A. 30 Nov 2026",
+      "file": "C.R. Concseil Admin 30-11-2026.pdf"
+    }
+  ],
   "ca": [],
+  "benevoleDocumentsUtiles": [],
   "coachDocumentsUtiles": [],
   "coachDocumentsCadres": [],
   "coachDocuments": [],
   "lastUpdated": {
     "benevoles": null,
     "coachs": null,
-    "ca": null,
+    "ca": "2026-12-14T11:29:31.275Z",
     "administration": null
   }
 }
