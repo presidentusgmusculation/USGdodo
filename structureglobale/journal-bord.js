@@ -136,6 +136,63 @@ function renderSharedJournal(container) {
     return button;
   }
 
+  function isSameMessage(current, original) {
+    return current && current.id === original.id && current.author === original.author &&
+      current.text === original.text && current.createdAt === original.createdAt &&
+      current.updatedAt === original.updatedAt;
+  }
+
+  async function deleteMessage(topicId, original, isTopic) {
+    if (busy || activeProfile !== "president") return;
+    const description = isTopic ? "ce sujet et toutes ses réponses" : "cette réponse";
+    if (!window.confirm(`Supprimer ${description} définitivement ?`)) return;
+
+    const token = getToken();
+    if (!token) {
+      setStatus("Renseignez votre jeton GitHub pour enregistrer.", "error");
+      tokenInput.focus();
+      return;
+    }
+
+    busy = true;
+    newButton.disabled = true;
+    refreshButton.disabled = true;
+    setStatus("Suppression dans GitHub…");
+    try {
+      const latest = await readSharedJournal(token);
+      const topicIndex = latest.topics.findIndex((topic) => topic.id === topicId);
+      if (topicIndex === -1) throw new Error("Ce sujet n’existe plus. Actualisez le journal.");
+      const topic = latest.topics[topicIndex];
+
+      if (isTopic) {
+        const repliesUnchanged = topic.replies.length === original.replies.length &&
+          topic.replies.every((reply, index) => isSameMessage(reply, original.replies[index]));
+        if (!isSameMessage(topic, original) || topic.title !== original.title || !repliesUnchanged) {
+          throw new Error("Ce sujet a changé depuis son affichage. Actualisez le journal avant de le supprimer.");
+        }
+        latest.topics.splice(topicIndex, 1);
+      } else {
+        const replyIndex = topic.replies.findIndex((reply) => reply.id === original.id);
+        if (replyIndex === -1) throw new Error("Cette réponse n’existe plus. Actualisez le journal.");
+        if (!isSameMessage(topic.replies[replyIndex], original)) {
+          throw new Error("Cette réponse a changé depuis son affichage. Actualisez le journal avant de la supprimer.");
+        }
+        topic.replies.splice(replyIndex, 1);
+      }
+
+      await writeSharedJournal(token, latest.topics, latest.sha);
+      topics = latest.topics;
+      renderTopics();
+      setStatus("Élément supprimé du journal.", "success");
+    } catch (error) {
+      setStatus(error.message, "error");
+    } finally {
+      busy = false;
+      newButton.disabled = false;
+      refreshButton.disabled = false;
+    }
+  }
+
   function renderMessage(message, parent, topicId, isTopic) {
     const metadata = document.createElement("p");
     metadata.className = "journal-meta";
@@ -151,6 +208,7 @@ function renderSharedJournal(container) {
     }
     if (activeProfile === "president") {
       buttons.append(createButton("Modifier", () => showForm("edit", topicId, message)));
+      buttons.append(createButton("Supprimer", () => deleteMessage(topicId, message, isTopic)));
     }
     parent.append(buttons);
   }
