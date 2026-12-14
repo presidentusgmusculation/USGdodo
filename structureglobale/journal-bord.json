@@ -5,6 +5,13 @@
     "author": "Dominique",
     "text": "Bonjour à tous. Ceci est un test du journal des événements que tous pouvez renseigner. \nLe sujet donné permet de différencier les différents sujets entre eux. Il est possible de répondre à un sujet lancé précédemment.",
     "createdAt": "2026-12-14T11:19:35.341Z",
-    "replies": []
+    "replies": [
+      {
+        "id": "6f760925-7544-49d4-8d1e-31b1b019cc2a",
+        "author": "Dominique",
+        "text": "test de réponse à un 1er sujet",
+        "createdAt": "2026-12-14T11:22:36.975Z"
+      }
+    ]
   }
 ]
