@@ -57679,6 +57679,9 @@
           },
           "Madjid": {
             "type": "conges"
+          },
+          "yann": {
+            "type": "work"
           }
         },
         "08h45": {
@@ -57687,6 +57690,9 @@
           },
           "Madjid": {
             "type": "conges"
+          },
+          "yann": {
+            "type": "work"
           }
         },
         "09h00": {
@@ -57695,6 +57701,9 @@
           },
           "Madjid": {
             "type": "conges"
+          },
+          "yann": {
+            "type": "work"
           }
         },
         "09h15": {
@@ -57703,6 +57712,9 @@
           },
           "Madjid": {
             "type": "conges"
+          },
+          "yann": {
+            "type": "work"
           }
         },
         "09h30": {
@@ -58223,6 +58235,9 @@
           },
           "Madjid": {
             "type": "conges"
+          },
+          "yann": {
+            "type": "work"
           }
         },
         "08h45": {
@@ -58231,6 +58246,9 @@
           },
           "Madjid": {
             "type": "conges"
+          },
+          "yann": {
+            "type": "work"
           }
         },
         "09h00": {
@@ -58239,6 +58257,9 @@
           },
           "Madjid": {
             "type": "conges"
+          },
+          "yann": {
+            "type": "work"
           }
         },
         "09h15": {
@@ -58247,6 +58268,9 @@
           },
           "Madjid": {
             "type": "conges"
+          },
+          "yann": {
+            "type": "work"
           }
         },
         "09h30": {
@@ -79693,5 +79717,5 @@
       "colorClass": "extra"
     }
   ],
-  "exportDate": "2026-12-12T14:52:45.989Z"
+  "exportDate": "2026-12-17T12:05:34.133Z"
 }
