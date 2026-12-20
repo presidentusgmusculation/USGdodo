@@ -14,5 +14,13 @@
     "text": "Bonjour à tous.\nLe fichier d'enregistrement des inscriptions annuelle a été modifié. \nDésormais, quand vous renseignez le nom :\n1) soit il existe dans les anciens adhérents 1 seule entité = remplissage de tous les autres champs en automatique.\n2) soit il existe dans les anciens adhérents plus d'une entité avec le même nom mais même adresse = Vous validez le nom connu qu'il vous suffit de modifier = toutes les informations restent désormais (attention au N° de Téléphone) mais continuent à être modifiables ;-)  .",
     "createdAt": "2026-12-17T13:00:39.118Z",
     "replies": []
+  },
+  {
+    "id": "4f604f78-adb2-4bde-bbbf-afdb529a2c2e",
+    "title": "Mise en place Rotation Bénévoles des dimanches.",
+    "author": "Dominique",
+    "text": "Le lancement de l'utilisation de la rotation des dimanches sera effective à la rentrée 2027, soit le Dimanche 3 Janvier.\nComme validé lors de notre réunion de C.A. du 30 Novembre, les noms sont placés de manière cyclique uniquement. Libre à chacun d'inverser un dimanche avec quelqu'un d'autre ou même de le remplacer. N'oublions pas le but : ouvrir et fermer la salle à minima si vous ne pouvez tenir le créneau complet 9h - 12h.",
+    "createdAt": "2026-12-20T11:22:56.534Z",
+    "replies": []
   }
 ]
