@@ -60990,6 +60990,9 @@
         "16h00": {
           "Maxime": {
             "type": "conges"
+          },
+          "Madjid": {
+            "type": "work"
           }
         },
         "16h15": {
@@ -61372,6 +61375,9 @@
         "16h00": {
           "Maxime": {
             "type": "conges"
+          },
+          "Madjid": {
+            "type": "work"
           }
         },
         "16h15": {
@@ -61984,6 +61990,9 @@
         "14h30": {
           "Maxime": {
             "type": "conges"
+          },
+          "Madjid": {
+            "type": "work"
           }
         },
         "14h45": {
@@ -62348,6 +62357,9 @@
         "14h30": {
           "Maxime": {
             "type": "conges"
+          },
+          "Madjid": {
+            "type": "work"
           }
         },
         "14h45": {
@@ -80398,5 +80410,5 @@
       "colorClass": "extra"
     }
   ],
-  "exportDate": "2026-12-22T09:21:53.582Z"
+  "exportDate": "2026-12-22T09:25:30.777Z"
 }
