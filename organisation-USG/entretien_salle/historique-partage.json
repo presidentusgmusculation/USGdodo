@@ -1,0 +1,2027 @@
+{
+  "version": 2,
+  "sheets": [
+    {
+      "name": "Décembre 2026",
+      "month": "2026-12",
+      "entries": [
+        {
+          "date": "2026-11-30",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Aspirateur toute la salle",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-12-02",
+          "day": "Mercredi",
+          "shift": "Après-midi",
+          "task": "graissage/nettoyage de toutes les poulis des vis-à-vis et poussiéres cardio coté vélos",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-12-04",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "asqpiré entrée, vestaires et 2 petites salles",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-12-07",
+          "day": "Lundi",
+          "shift": "Après-midi",
+          "task": "poussiéres toutes les machines petite salle 1 et tout le cardio coté tapis de course",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-12-08",
+          "day": "Mardi",
+          "shift": "Après-midi",
+          "task": "poussières cardio coté vélo",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-12-11",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "aspiré salle complète+vestiaires+bureau+poussières quelques machines petite salle",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-12-12",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Poussières cardio gauche - aspirateur entrée",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-12-14",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Aspirateur grande salle",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-12-14",
+          "day": "Lundi",
+          "shift": "Après-midi",
+          "task": "aspiré entrée + vestiaires+ vidé les poubelles..",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-12-15",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "Aspirateur salle 2 - 3",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-12-16",
+          "day": "Mercredi",
+          "shift": "Après-midi",
+          "task": "aspiré toute la salle + vestiaires+ bureau (personnel de la ville encore une fois quasi rien fait, Evelyne en congé !! ) + poussières 3 tapis de course et vélos elliptiques + machine à traction aidée + press allongée + à 45°",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-12-17",
+          "day": "Jeudi",
+          "shift": "Après-midi",
+          "task": "Aspirateur salle 2 - 3 entrée",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-12-18",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "aspiré entrée + vestiaires",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-12-19",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Poussières : 3 bancs DC libre, petit banc épaule libre, 3 machines biceps",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-12-21",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Aspirateur toute la salle",
+          "person": "Maxime"
+        }
+      ]
+    },
+    {
+      "name": "Novembre 2026",
+      "month": "2026-11",
+      "entries": [
+        {
+          "date": "2026-11-07",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Aspirateur salle 2 - 3",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-11-08",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "Aspirateur grande salle",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-11-09",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Poussière tapis + machines salle 2",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-11-10",
+          "day": "Mardi",
+          "shift": "Après-midi",
+          "task": "Poussières machines salle 3 + aspirateur",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-11-14",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Aspirateur toute la salle / poussières machines cardio",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-11-16",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Aspirateur salle 2 - 3",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-11-20",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "poussieres petite salle du fond et aspi",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-11-20",
+          "day": "Vendredi",
+          "shift": "Après-midi",
+          "task": "Aspirateur entrée, vestiaires, salles 2 - 3",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-11-21",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Aspirateur grande salle",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-11-23",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Aspirateur salle 2 - 3 entrée",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-11-23",
+          "day": "Lundi",
+          "shift": "Après-midi",
+          "task": "aspi entrée et vestiaires",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-11-24",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "poussiéres tout le cardio et toutes les machines 1/2 grande salle plus press 45 et allongee plus hack squat",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-11-24",
+          "day": "Mardi",
+          "shift": "Après-midi",
+          "task": "Poussières autres machines salle 2 + salle 3 complète",
+          "person": "Maxime"
+        }
+      ]
+    },
+    {
+      "name": "Octobre 2026",
+      "month": "2026-10",
+      "entries": [
+        {
+          "date": "2026-10-06",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "Aspirateur salle 2 - 3 / poussières tapis elliptique escalier",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-10-10",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Aspirateur toute la salle",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-10-12",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Poussières machines salle 2 - 3",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-10-13",
+          "day": "Mardi",
+          "shift": "Après-midi",
+          "task": "Aspirateur salle 2 - 3",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-10-15",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "poussiéres sur tout le cardio + quelques machines grande salle",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-10-19",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Poussières machines : 3 bench, bancs inclinés, biceps libres, petit banc épaules",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-10-20",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "Aspirateur salle 2 - 3 / fin salle 3",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-10-21",
+          "day": "Mercredi",
+          "shift": "Après-midi",
+          "task": "aspiré entrée/vestiaires/ graissage de tous les vis-à-vis",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-09-19",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Poussières machines cardio / aspirateur côté vélo / salle 2 - 3",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-09-21",
+          "day": "Lundi",
+          "shift": "Après-midi",
+          "task": "aspiré 1/2 grande salle + entrée",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-09-23",
+          "day": "Mercredi",
+          "shift": "Après-midi",
+          "task": "Poussières 3 tapis / développé épaules libre / lombaires / rack poids à côté / multifonction guidée / aspirateur salle 2 - 3 / poussières machines salle 2 hors leg curl assis",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-09-25",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "aspiré 1/2 grande salle, entrée, vestiaires",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-09-29",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "Graisse poulies",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-10-01",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "aspiré entrée, vestiaires, bureau et 2 petites salles.. Nettoyage et poussiére de toutes les machines des 2 petites salles ..",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-10-03",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Aspirateur toute la salle",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-10-06",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "Aspirateur salle 2 - 3 / poussières tapis elliptique escalier",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-10-10",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Aspirateur toute la salle",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-10-12",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Poussières machines salle 2 - 3",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-10-13",
+          "day": "Mardi",
+          "shift": "Après-midi",
+          "task": "Aspirateur salle 2 - 3",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-10-15",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "poussiéres sur tout le cardio + quelques machines grande salle",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-10-19",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Poussières machines : 3 bench, bancs inclinés, biceps libres, petit banc épaules",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-10-20",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "Aspirateur salle 2 - 3 / fin salle 3",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-10-21",
+          "day": "Mercredi",
+          "shift": "Après-midi",
+          "task": "aspiré entrée/vestiaires/ graissage de tous les vis-à-vis",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-10-23",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "aspiré entrée/vestiaires/bureau/2 petites salles/poussiéres press 45 et press horizontal+ hack squat",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-10-23",
+          "day": "Vendredi",
+          "shift": "Après-midi",
+          "task": "Poussières autres machines salle 2",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-10-24",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Aspirateur toute la salle",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-10-26",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Aspirateur salle 2 - 3 entrée vestiaires1 1/2 grande salle",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-10-26",
+          "day": "Lundi",
+          "shift": "Après-midi",
+          "task": "aspiré 1/2 grande salle",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-10-27",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "nettoyage complet 3 tapis, elliptiques, escalier, aspiré entrée/vestiaires",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-10-28",
+          "day": "Mercredi",
+          "shift": "Après-midi",
+          "task": "aspiré grande salle + 2 petites + vestiaires + bureau ( aucun ménage fait par la ville depuis 1 semaine..)",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-10-29",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "aspiré entrée, vestaires et 2 petites salles ( encore une fois rien fait par la ville !..)",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-10-29",
+          "day": "Jeudi",
+          "shift": "Après-midi",
+          "task": "aspiré toute la grande salle + vestiaire homme (adhérent venu avec des baskets pleine de boue je l'ai prévenu que prochaine fois ca sera dehors )",
+          "person": "Madjid"
+        }
+      ]
+    },
+    {
+      "name": "Septembre 2026",
+      "month": "2026-09",
+      "entries": [
+        {
+          "date": "2026-08-31",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Aspirateur salle 2 - 3 / poussières 3 presses",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-09-04",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "aspiré grande salle, vestiaires,entrée,2 petites salles, nettoyage 3 tapis+2elliptiques+press45+press hack squat",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-09-04",
+          "day": "Vendredi",
+          "shift": "Après-midi",
+          "task": "Poussières machines salle 2 - 3 complet",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-09-07",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Aspirateur grande salle + poussières grandes poulies",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-09-08",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "Aspirateur salle 2 - 3",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-09-10",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "Poussières presse multifonction, écartés guidés, biceps libre, abdos",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-09-11",
+          "day": "Vendredi",
+          "shift": "Après-midi",
+          "task": "Aspirateur toute la salle",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-09-16",
+          "day": "Mercredi",
+          "shift": "Après-midi",
+          "task": "Démontage / Nettoyage des deux rameurs",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-09-18",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "aspiré 1/2 grande salle, nettoyé bureau",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-09-19",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Poussières machines cardio / aspirateur côté vélo / salle 2 - 3",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-09-21",
+          "day": "Lundi",
+          "shift": "Après-midi",
+          "task": "aspiré 1/2 grande salle + entrée",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-09-23",
+          "day": "Mercredi",
+          "shift": "Après-midi",
+          "task": "Poussières 3 tapis / développé épaules libre / lombaires / rack poids à côté / multifonction guidée / aspirateur salle 2 - 3 / poussières machines salle 2 hors leg curl assis",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-09-25",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "aspiré 1/2 grande salle, entrée, vestiaires",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-09-29",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "Graisse poulies",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-10-01",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "aspiré entrée, vestiaires, bureau et 2 petites salles.. Nettoyage et poussiére de toutes les machines des 2 petites salles ..",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-10-03",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Aspirateur toute la salle",
+          "person": "Maxime"
+        }
+      ]
+    },
+    {
+      "name": "Aout 2026",
+      "month": "2026-08",
+      "entries": [
+        {
+          "date": "2026-08-03",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "aspirateur salle 2-3",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-08-03",
+          "day": "Lundi",
+          "shift": "Après-midi",
+          "task": "Nettoyage tapis+eliptique+monte marche + 1/4 de agrés gde salle /// dodo",
+          "person": ""
+        },
+        {
+          "date": "2026-08-20",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "Aspirateur deux petites salles, couloir, entrée",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-08-21",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "Poussières machines cardio / aspirateur grande salle",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-08-21",
+          "day": "Vendredi",
+          "shift": "Après-midi",
+          "task": "réparer un leg extension et demonter pour resserage systèmes de fixation bras des leg curl et extension, aspi grande salle 1/3",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-08-22",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Poussières salles 2 - 3 / aspirateur salle 2",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-08-24",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "aspiré grande salle",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-08-24",
+          "day": "Lundi",
+          "shift": "Après-midi",
+          "task": "Aspirateur salle 2 - 3 / poussières machines cardio",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-08-25",
+          "day": "Mardi",
+          "shift": "Après-midi",
+          "task": "Aspirateur moitié salle 3 + poussières rack épaules, lombaires + smith machine et banc dedans",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-08-27",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "Aspirateur salle 2 - 3",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-08-28",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "Poussières tractions assistées, rowing unilatéral + support poids à coté + 3 banc de bench",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-08-31",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Aspirateur salle 2 - 3 / poussières 3 presses",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-09-04",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "aspiré grande salle, vestiaires,entrée,2 petites salles, nettoyage 3 tapis+2elliptiques+press45+press hack squat",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-09-04",
+          "day": "Vendredi",
+          "shift": "Après-midi",
+          "task": "Poussières machines salle 2 - 3 complet",
+          "person": "Maxime"
+        }
+      ]
+    },
+    {
+      "name": "Juillet 2026",
+      "month": "2026-07",
+      "entries": [
+        {
+          "date": "2026-07-03",
+          "day": "Vendredi",
+          "shift": "Après-midi",
+          "task": "Poussières machines cardio",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-07-04",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Aspirateur grande salle",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-07-06",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Poussière 3 banc de couché + curl biceps libre",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-07-06",
+          "day": "Lundi",
+          "shift": "Après-midi",
+          "task": "aspiré 1/2 grande salle",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-07-07",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "Aspirateur salle 1 - 2",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-07-07",
+          "day": "Mardi",
+          "shift": "Après-midi",
+          "task": "aspiré 2/2 grande salle,poussières pupitres curl, tirage dos",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-07-08",
+          "day": "Mercredi",
+          "shift": "Après-midi",
+          "task": "poussieres 3 tapis/climbmill, Poussières machines salles 3",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-07-09",
+          "day": "Jeudi",
+          "shift": "Après-midi",
+          "task": "Poussières machines cardio (tout)",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-07-12",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "Aspirateur toute la salle, poussières machines salle 2",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-07-13",
+          "day": "Lundi",
+          "shift": "Après-midi",
+          "task": "aspiré 2 petites salles et bureau/vestiaires",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-07-17",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "aspiré entrée/vestiaires",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-07-17",
+          "day": "Vendredi",
+          "shift": "Après-midi",
+          "task": "Poussières 3 stations poulies + aspirateur toute la salle",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-07-24",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "aspiré grande salle",
+          "person": "Madjid"
+        }
+      ]
+    },
+    {
+      "name": "juin 2026",
+      "month": "2026-06",
+      "entries": [
+        {
+          "date": "2026-06-01",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Poussières machines salle du fond jambes + aspirateur salle 2 - 3 et moitié grande salle",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-06-02",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "Poussière machines salle 2 + aspirateur / deuxième moitié grande salle aspirateur / poussières machines cardio gauche",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-06-02",
+          "day": "Mardi",
+          "shift": "Après-midi",
+          "task": "nettoyage du bureau, graissage des vis-à-vis, prévoir rachat WD40",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-06-03",
+          "day": "Mercredi",
+          "shift": "Après-midi",
+          "task": "contrôle de la visserie de toutes les machines de la petite salle jambe et resserage de beaucoup de vis, prévoir petit à petit la meme chose sur toutes les machines de la salle",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-06-04",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "Visserie salle 2, aspirateur grande salle",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-06-04",
+          "day": "Jeudi",
+          "shift": "Après-midi",
+          "task": "aspiré la grande salle",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-06-05",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "contrôle visserie 1/3 de la grande salle",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-06-05",
+          "day": "Vendredi",
+          "shift": "Après-midi",
+          "task": "Aspirateur salle 2 - 3 couloir",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-06-06",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "aspiré entrée et 2 vestiaires, contrôle visserie 2/3 grande salle",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-06-07",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "aspiré entrée, 2 vestiaires,bureau coach,2 petites salles et  1/2 grande salle, poussieres cardio coté velos/tapis, poussieres machines cuisses 1e petite salle",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-06-08",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "nettoyage du bureau",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-06-09",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "contrôle visserie 3/3 grande salle",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-06-10",
+          "day": "Mercredi",
+          "shift": "Après-midi",
+          "task": "nettoyage 3 tapis, 2 elliptiques, climbmill, rowing machine, multipress machine",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-06-11",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "nettoyage 2 leg curl, 2 leg extension, press 45",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-06-12",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "rangement salle, aspiré dalles coté halteres et KB",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-06-15",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Aspirateur toute la salle",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-06-16",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "nettoyage du bureau",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-06-16",
+          "day": "Mardi",
+          "shift": "Après-midi",
+          "task": "Poussière 3 bancs couché + machines tractions assisté",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-06-17",
+          "day": "Mercredi",
+          "shift": "Après-midi",
+          "task": "Poussière : presse deux positions + mollet assis, hiptrust, rack poids à côté",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-06-18",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "aspiré toute la grande salle, 2 petites salles, entrée, vestiaires et bureau, poussieres des 2 press jambes,2 leg extension et belt squat",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-06-19",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "nettoyage morceaux de verre douches et vestiaires femme",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-06-19",
+          "day": "Vendredi",
+          "shift": "Après-midi",
+          "task": "Poussière 2 ischios, power squat, rack squat, abducteurs + aspirateur deux salles",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-06-20",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Poussière 2 poulies sur 3 / + rack support barre / aspirateur grande salle",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-06-22",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Poussière machines cardio + développé militaire libre + machine multifonction en face + banc lombaire + rack guidé + rack poids + aspirateur autour",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-06-22",
+          "day": "Lundi",
+          "shift": "Après-midi",
+          "task": "aspiré coté des machines cardio",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-06-23",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "Poussière multifonction pecs - arrière épaules / rack biceps / abdominaux / rowing unilatéral / rack kettlebell",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-06-23",
+          "day": "Mardi",
+          "shift": "Après-midi",
+          "task": "aspiré entrée, 2 petites salles/bureau/vestiaires/dalles noires",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-06-24",
+          "day": "Mercredi",
+          "shift": "Après-midi",
+          "task": "Poussière tapis de course, presse multiposition, power squat",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-06-25",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "nettoyage du bureau, M.O,..",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-06-26",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "aspiré 1/2 grande salle",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-06-26",
+          "day": "Vendredi",
+          "shift": "Après-midi",
+          "task": "Aspirateur 2 petites salles",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-06-27",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "aspiré grande salle, entrée,vestiaires,bureau+poussières, 2 petites salles, poussieres agrés traction aidé,press 45 et hack",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-06-29",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Poussières machines salle 2",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-06-30",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "Poussières machines salle 3 / aspirateur",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-06-30",
+          "day": "Mardi",
+          "shift": "Après-midi",
+          "task": "nettoyage/poussieres bureau",
+          "person": "Madjid"
+        }
+      ]
+    },
+    {
+      "name": "Mai 2026",
+      "month": "2026-05",
+      "entries": [
+        {
+          "date": "2026-05-05",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "aspiré 2 petites salles et coin kettle, nettoyage bureau",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-05-09",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Aspirateur entrées + 2 petites salles + poussière rowing unilatéral + range poids à côté",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-05-11",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Poussière machines jambes + aspirateur",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-05-13",
+          "day": "Mercredi",
+          "shift": "Après-midi",
+          "task": "nettoyage complet du bureau ( frigo, micro-onde etc..)",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-05-15",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "aspiré salle compléte, entrée, 2 petites salles, vestiaires, bureau, grande salle entierement et nettoyage de quelques machines coté jambes ( press 45, hack squat, belt squat etc…)",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-05-15",
+          "day": "Vendredi",
+          "shift": "Après-midi",
+          "task": "Poussière grandes poulies + 3 bancs libres + 1 couché + aspirateur autour",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-05-16",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Poussière machines côté gauche (de la multipresse jusqu'à la smith machine",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-05-17",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "Aspirateur toute la salle",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-05-18",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Poussière coté droit, poulie, machine dos, dips, bench",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-05-21",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "Aspirateur salle + poussière 2 racks",
+          "person": ""
+        },
+        {
+          "date": "2026-05-21",
+          "day": "Jeudi",
+          "shift": "Après-midi",
+          "task": "nettoyage bureau",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-05-22",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "Aspirateur sous les tapis + deux salles jambes poussière machines / partie droite cardio / aspirateur",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-05-26",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "mis en place Box bois et aspiré coin des vis-à-vis",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-05-26",
+          "day": "Mardi",
+          "shift": "Après-midi",
+          "task": "Poussière 3 eme banc bench + aspirateur 2 salles + entrée",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-05-27",
+          "day": "Mercredi",
+          "shift": "Après-midi",
+          "task": "poussières hack squat, press, power squat",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-05-29",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "aspiré la grande salle",
+          "person": "Madjid"
+        },
+        {
+          "date": "2026-05-29",
+          "day": "Vendredi",
+          "shift": "Après-midi",
+          "task": "Aspirateur deux autres salles",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-05-30",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Poussièrs 2 machines biceps + abdos / aspirateur autour",
+          "person": "Maxime"
+        }
+      ]
+    },
+    {
+      "name": "Avril 2026",
+      "month": "2026-04",
+      "entries": [
+        {
+          "date": "2026-04-02",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "nettoyage bureau, aspiré petite salle",
+          "person": "Madgid"
+        },
+        {
+          "date": "2026-04-07",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "aspiré 2 petites salles et entrée",
+          "person": "Madgid"
+        },
+        {
+          "date": "2026-04-10",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "nettoyage bureau, aspiré coin kettlebell et vélos",
+          "person": "Madgid"
+        },
+        {
+          "date": "2026-04-14",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "nettoyé frigo, MO, bureau",
+          "person": "Madgid"
+        },
+        {
+          "date": "2026-04-19",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "Aspirateur deux salles + entrée",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-04-21",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "nettoyage bureau, aspiré 2 petites salles",
+          "person": "Madgid"
+        },
+        {
+          "date": "2026-04-23",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "Poussière machines cardio + aspirateur  grande salle",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-04-23",
+          "day": "Jeudi",
+          "shift": "Après-midi",
+          "task": "aspiré grande salle et entrée",
+          "person": "Madgid"
+        },
+        {
+          "date": "2026-04-26",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "Machine salle du milieu + 2 machines mollets",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-04-27",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Aspirateur salle du milieu et du fond",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-04-28",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "nettoyage complet du bureau, poussieres,micro onde frigo..",
+          "person": "Madgid"
+        },
+        {
+          "date": "2026-05-02",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Machine cardio + aspirateur moitié grand salle + 2 petites",
+          "person": "Maxime"
+        }
+      ]
+    },
+    {
+      "name": "Mars 2026",
+      "month": "2026-03",
+      "entries": [
+        {
+          "date": "2026-03-11",
+          "day": "Mercredi",
+          "shift": "Après-midi",
+          "task": "presse cuisse automatique , traction assist",
+          "person": "Bruno"
+        },
+        {
+          "date": "2026-03-12",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "nettoyage 3 tapis",
+          "person": "Madgid"
+        },
+        {
+          "date": "2026-03-13",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "nettoyage du bureau et 2 petites salles",
+          "person": "Madgid"
+        },
+        {
+          "date": "2026-03-13",
+          "day": "Vendredi",
+          "shift": "Après-midi",
+          "task": "Poussière machines pièce du milieu + aspirateur",
+          "person": ""
+        },
+        {
+          "date": "2026-03-17",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "aspiré entree, 2 petites salles, bureau",
+          "person": "Madgid"
+        },
+        {
+          "date": "2026-03-20",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "nettoyage du cardio,tapis,elliptiques, escaliers, vélos",
+          "person": "Madgid"
+        },
+        {
+          "date": "2026-03-22",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "aspi grande salle",
+          "person": "Bruno"
+        },
+        {
+          "date": "2026-03-23",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Aspirateur 2 petites salles + entrée",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-03-26",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "nettoyage bureau et aspiré 2 petites salles",
+          "person": "Madgid"
+        },
+        {
+          "date": "2026-03-28",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Aspirateur grande salle de l'entrée jusqu'au premier banc de DC, poussière 3 grosses poulies",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-03-29",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "aspi grande salle , aspi rack haltéres fond",
+          "person": "Bruno"
+        },
+        {
+          "date": "2026-03-30",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "nettoyage bureau et frigo + M.O",
+          "person": "Madgid"
+        },
+        {
+          "date": "2026-03-30",
+          "day": "Lundi",
+          "shift": "Après-midi",
+          "task": "machine abs, multi devel, dips , biceps machine , rack ez",
+          "person": "Bruno"
+        },
+        {
+          "date": "2026-03-31",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "nettoyage climbmill et 2 elliptiques",
+          "person": "Madgid"
+        },
+        {
+          "date": "",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "Poussière machine salle du milieu + aspirateur",
+          "person": "Maxime"
+        },
+        {
+          "date": "",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Poussière machine salle du fond + aspirateur",
+          "person": "Maxime"
+        },
+        {
+          "date": "",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "Aspirateur zone tapis devant rack haltères",
+          "person": "Maxime"
+        }
+      ]
+    },
+    {
+      "name": "Février 2026",
+      "month": "2026-02",
+      "entries": [
+        {
+          "date": "2026-02-10",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "aspiré 2 petites salles, entrée et bureau",
+          "person": "Madgid"
+        },
+        {
+          "date": "2026-02-12",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "nettoyage du bureau",
+          "person": "Madgid"
+        },
+        {
+          "date": "2026-02-13",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "rangement des poids, aspi cardio",
+          "person": "Madgid"
+        },
+        {
+          "date": "2026-02-14",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Aspirateur hall entrée, deux salles, couloirs, vestiaires. Poussière machine cardio gauche",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-02-15",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "aspi grande salle",
+          "person": ""
+        },
+        {
+          "date": "2025-02-16",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "rangement et nettoyage bureau",
+          "person": "Madgid"
+        },
+        {
+          "date": "2025-02-17",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "aspiré entrée, 2 petites salles, bureau,2 vestiaires, coin kettlebell et 1/3 de la grande salle",
+          "person": "Madgid"
+        },
+        {
+          "date": "2025-02-19",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "nettoyage du bureau, colle retrouvée un peu partout sur les meubles, bureau, table, sol etc",
+          "person": "Madgid"
+        },
+        {
+          "date": "2025-02-21",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Aspirateur grande salle",
+          "person": "Maxime"
+        },
+        {
+          "date": "2025-02-22",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "aspi grande salle",
+          "person": ""
+        },
+        {
+          "date": "2026-02-23",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Aspirateur deux petite salles + couloir entrée",
+          "person": "Maxime"
+        },
+        {
+          "date": "2026-02-26",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "nettoyage bureau",
+          "person": "Madgid"
+        },
+        {
+          "date": "2026-02-28",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Aspirateur deux petite salles + couloir entrée / la moitié de la grande salle jusqu'au couloir central (partie côté cardio)",
+          "person": "Maxime"
+        },
+        {
+          "date": "",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "aspi grande salle + pieds machine , tapis course",
+          "person": "Bruno"
+        },
+        {
+          "date": "2026-03-02",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "aspiré coin kettlebell, cardio coté vélo",
+          "person": "Madgid"
+        },
+        {
+          "date": "2026-03-03",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "nettoyage bureau",
+          "person": "Madgid"
+        },
+        {
+          "date": "2026-03-07",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "2 salles + entré couloir hall",
+          "person": "Maxime"
+        }
+      ]
+    },
+    {
+      "name": "Janvier 2026",
+      "month": "2026-01",
+      "entries": [
+        {
+          "date": "2025-01-01",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "Férié",
+          "person": ""
+        },
+        {
+          "date": "2025-01-01",
+          "day": "Jeudi",
+          "shift": "Après-midi",
+          "task": "férié",
+          "person": ""
+        },
+        {
+          "date": "2025-01-04",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "aspirateur salles + aspi sous tapis course, presse 45",
+          "person": "Bruno"
+        },
+        {
+          "date": "2025-01-06",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "nettoyage cardio ( tapis,elliptique, climbmill)",
+          "person": "Madgid"
+        },
+        {
+          "date": "2025-01-09",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "nettoyage du bureau",
+          "person": "Madgid"
+        },
+        {
+          "date": "2025-01-10",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "aspi salle",
+          "person": "Bruno"
+        },
+        {
+          "date": "2025-01-12",
+          "day": "Lundi",
+          "shift": "Après-midi",
+          "task": "aspiré deux petites salles et bureau",
+          "person": "Madgid"
+        },
+        {
+          "date": "2025-01-16",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "rangement des poids, aspi cardio",
+          "person": "Madgid"
+        },
+        {
+          "date": "2025-01-18",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "aspi salle rowing dos petit banc assis",
+          "person": "Bruno"
+        },
+        {
+          "date": "2025-01-19",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "rangement par paire des poids salles",
+          "person": "Madgid"
+        },
+        {
+          "date": "2025-01-20",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "rangement des poids par paire salles, aspi petite salle",
+          "person": "Madgid"
+        },
+        {
+          "date": "2025-01-22",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "nettoyage bureau(poussieres, microonde,frigo,etc..),rangement poids salles",
+          "person": "Madgid"
+        },
+        {
+          "date": "2025-01-24",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Poussières machines cardio + aspi cardio de droite jusque SDT / hall d'entrée avec tapis + couloir et vestiaire homme",
+          "person": "Maxime"
+        },
+        {
+          "date": "2025-01-25",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "aspi grande salle , aspi rack KB",
+          "person": "Bruno"
+        },
+        {
+          "date": "2025-01-26",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Aspirateur deux salles jambes",
+          "person": "Maxime"
+        },
+        {
+          "date": "2025-01-29",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "rangement salle et graissage des vis-à-vis",
+          "person": "Madgid"
+        },
+        {
+          "date": "2025-01-30",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "aspiré toute la grande salle,entrée,2 vestiaires,bureau,1 petite salle sauf salle du fond( pas de femme de ménage ce jour)",
+          "person": "Madgid"
+        },
+        {
+          "date": "2025-01-31",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Aspirateur salle du fond et deux salles jambes, vestiaires, couloir, entrée (beaucoup de terre / cailloux à cause des chaussures adhérents)",
+          "person": ""
+        },
+        {
+          "date": "",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "aspi grande salle , aspin racks haltéres , aspi tapis",
+          "person": "Bruno"
+        }
+      ]
+    },
+    {
+      "name": "Décembre 2025",
+      "month": "2025-12",
+      "entries": [
+        {
+          "date": "2025-12-02",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "aspiré entrée, vestiaires, bureau, les 2 petites salles et nettoyage de toutes les machines de ces salles",
+          "person": "Madgid"
+        },
+        {
+          "date": "2025-12-03",
+          "day": "Mercredi",
+          "shift": "Après-midi",
+          "task": "Salle jambes du fond (sauf machines mollets) + 1ère presse / 2 stations poulies graissées",
+          "person": "Maxime"
+        },
+        {
+          "date": "2025-12-07",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "aspi grande salle , aspi pieds machine",
+          "person": "Bruno"
+        },
+        {
+          "date": "2025-12-08",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "nettoayge bureau coach, frigo microonde",
+          "person": "Madgid"
+        },
+        {
+          "date": "2025-12-09",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "aspiré entrée, les 2 petites salles et toutes les machines,bureau coach et vestiaires, chemins de cable",
+          "person": "Madgid"
+        },
+        {
+          "date": "2025-12-11",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "nettoyage bureau coach micro onde frigo etc,, rangé par ordre tous les poids dans la salle",
+          "person": "Madgid"
+        },
+        {
+          "date": "2025-12-13",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Tapis Elliptique Escalier",
+          "person": "Maxime"
+        },
+        {
+          "date": "2025-12-14",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "aspi grande salle aspi pieds machine.",
+          "person": "Bruno"
+        },
+        {
+          "date": "2025-12-15",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "nettoyage du bureau",
+          "person": "Madgid"
+        },
+        {
+          "date": "2025-12-16",
+          "day": "Mardi",
+          "shift": "Après-midi",
+          "task": "Partie cardio droite vélo + rameur",
+          "person": "Maxime"
+        },
+        {
+          "date": "2025-12-18",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "Graissage poulies / 2 leg extensions 2 legs curls",
+          "person": "Maxime"
+        },
+        {
+          "date": "2025-12-18",
+          "day": "Jeudi",
+          "shift": "Après-midi",
+          "task": "aspiré entrée, vestiaires, bureau, les 2 petites salles et nettoyage des machines",
+          "person": "Madgid"
+        },
+        {
+          "date": "2025-12-26",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "nettoyage du bureau et aspiré petites salles, rangement des poids dans toute la salle",
+          "person": "Madgid"
+        }
+      ]
+    },
+    {
+      "name": "Novembre 2025",
+      "month": "2025-11",
+      "entries": [
+        {
+          "date": "",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "nettoyage bureau,frigo etc",
+          "person": "Madjid"
+        },
+        {
+          "date": "",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "aspirer et nettoyer differentes machines(pec fly, triceps assis,pecs/épaules,rack kettle+sol) et tout le cardio(3 tapis tous les vélos, chemins de cable etc..)",
+          "person": "Madjid"
+        },
+        {
+          "date": "",
+          "day": "Mercredi",
+          "shift": "Après-midi",
+          "task": "tour nord est vis-à-vis et hack squat",
+          "person": "Bruno"
+        },
+        {
+          "date": "2025-11-04",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "aspirateur 2 petites salles entrée et machines",
+          "person": "Madjid"
+        },
+        {
+          "date": "2025-11-09",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "aspirateur 1/3 ouest + les 3 tapis de course",
+          "person": "Bruno"
+        },
+        {
+          "date": "2025-11-10",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "nettoyage velos droit et assis",
+          "person": "Madjid"
+        },
+        {
+          "date": "2025-11-13",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "nettoyage du bureau, frigo, micro onde,,,",
+          "person": "Madjid"
+        },
+        {
+          "date": "2025-11-14",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "aspiré entrée et deux petites salles",
+          "person": "Madjid"
+        },
+        {
+          "date": "2025-11-16",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "aspirateur grande salle",
+          "person": "Bruno"
+        },
+        {
+          "date": "2025-11-17",
+          "day": "Lundi",
+          "shift": "Après-midi",
+          "task": "aspirateur grande salle et 3 tapis",
+          "person": "Madjid"
+        },
+        {
+          "date": "2025-11-18",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "nettoyage bureau et aspiré bureau,vestiaires,entrée",
+          "person": "Madjid"
+        },
+        {
+          "date": "2025-11-19",
+          "day": "Mercredi",
+          "shift": "Après-midi",
+          "task": "",
+          "person": "Bruno"
+        },
+        {
+          "date": "2025-11-21",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "nettoyage tout le cardio(3tapis,2elliptiques,escalier,8velos,2ergos)",
+          "person": "Madjid"
+        },
+        {
+          "date": "2025-11-24",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "aspiré entrée, les 2 petites salles et toutes les machines,bureau coach et vestiaires, chemins de cable",
+          "person": "Madjid"
+        },
+        {
+          "date": "2025-11-25",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "nettoyage complet bureau(frigo,micro onde,bureau etc.)",
+          "person": "Madjid"
+        },
+        {
+          "date": "2025-11-26",
+          "day": "Mercredi",
+          "shift": "Après-midi",
+          "task": "",
+          "person": "Bruno"
+        },
+        {
+          "date": "2025-11-28",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "aspiré espace kettle bell et cardio coté droit de la salle",
+          "person": "Madjid"
+        },
+        {
+          "date": "2025-11-30",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "aspi grande salle , nettoyage tapis + aspi autour tapis",
+          "person": "Bruno"
+        }
+      ]
+    },
+    {
+      "name": "Octobre 2025",
+      "month": "2025-10",
+      "entries": [
+        {
+          "date": "2025-09-29",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "nettoyage bureau,frigo etc",
+          "person": "Madjid"
+        },
+        {
+          "date": "2025-09-30",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "aspirer et nettoyer differentes machines(pec fly, triceps assis,pecs/épaules,rack kettle+sol) et tout le cardio(3 tapis tous les vélos, chemins de cable etc..)",
+          "person": "Madjid"
+        },
+        {
+          "date": "2025-10-01",
+          "day": "Mercredi",
+          "shift": "Après-midi",
+          "task": "tour nord est vis-à-vis et hack squat",
+          "person": "Bruno"
+        },
+        {
+          "date": "2025-10-04",
+          "day": "Samedi",
+          "shift": "Matin",
+          "task": "Machines salles jambes hors abducteurs",
+          "person": "Maxime"
+        },
+        {
+          "date": "2025-10-07",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "nettoyage cardio ( tapis, velo eliptique, climb,,,)",
+          "person": "Madjid"
+        },
+        {
+          "date": "2025-10-09",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "aspiré entrée,vestiaires, bureau,2 petites salles et machines cuisse...)",
+          "person": "Madjid"
+        },
+        {
+          "date": "2025-10-12",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "tour nord ouest vis-à-vis , station dips tractions assistés",
+          "person": "Bruno"
+        },
+        {
+          "date": "2025-10-19",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "3 tapis course, epaules libres , pec dek , barre guide.",
+          "person": "Bruno"
+        },
+        {
+          "date": "2025-10-22",
+          "day": "Mercredi",
+          "shift": "Après-midi",
+          "task": "Presse de droite, hack squat",
+          "person": "Maxime"
+        },
+        {
+          "date": "2025-10-26",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "3 tapis course , 4 bancs reglables",
+          "person": "Bruno"
+        },
+        {
+          "date": "2025-10-29",
+          "day": "Mercredi",
+          "shift": "Après-midi",
+          "task": "",
+          "person": "Bruno"
+        },
+        {
+          "date": "2025-11-02",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "aspirateur 1/3 ouest",
+          "person": "Bruno"
+        }
+      ]
+    },
+    {
+      "name": "septembre 2025",
+      "month": "2025-09",
+      "entries": [
+        {
+          "date": "2025-09-05",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "3 TAPIS COURSES",
+          "person": "Madjid"
+        },
+        {
+          "date": "2025-09-08",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Adducteurs x 2 / Mollets assis - debout - Banc abdominaux",
+          "person": "Maxime"
+        },
+        {
+          "date": "2025-09-12",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "nettoyage bureau (ordi frigo micro onde etc,,)",
+          "person": "Madjid"
+        },
+        {
+          "date": "2025-09-15",
+          "day": "Lundi",
+          "shift": "Matin",
+          "task": "Rameur 1 (intérieur), 6 machines cardio (tapis etc)",
+          "person": ""
+        },
+        {
+          "date": "2025-09-16",
+          "day": "Mardi",
+          "shift": "Matin",
+          "task": "rameur 1 (intérieur)",
+          "person": "Madjid"
+        },
+        {
+          "date": "2025-09-16",
+          "day": "Mardi",
+          "shift": "Après-midi",
+          "task": "rowing dos panatta",
+          "person": "Bruno"
+        },
+        {
+          "date": "2025-09-17",
+          "day": "Mercredi",
+          "shift": "Après-midi",
+          "task": "banc DC central",
+          "person": "Bruno"
+        },
+        {
+          "date": "2025-09-18",
+          "day": "Jeudi",
+          "shift": "Matin",
+          "task": "nattoyage complet de la salle du aux greves ( vestiaires bureaux etc ) + 3 tapis de course",
+          "person": "Madjid"
+        },
+        {
+          "date": "2025-09-21",
+          "day": "Dimanche",
+          "shift": "Matin",
+          "task": "rail ergos aspirateur sol +rack",
+          "person": "Bruno"
+        },
+        {
+          "date": "2025-09-23",
+          "day": "Mardi",
+          "shift": "Après-midi",
+          "task": "2 autres DC et tour sud ouest vis-à-vis",
+          "person": "Bruno"
+        },
+        {
+          "date": "2025-09-26",
+          "day": "Vendredi",
+          "shift": "Matin",
+          "task": "velos droits et assis",
+          "person": "Madjid"
+        }
+      ]
+    }
+  ],
+  "additions": []
+}
