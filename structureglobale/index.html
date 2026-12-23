@@ -506,7 +506,8 @@
             title: "Entretien de la salle",
             text: "Consultez l’historique des actions de nettoyage et d’entretien des agrès.",
             link: "../organisation-USG/entretien_salle/historique-entretien.html",
-            linkLabel: "Ouvrir l’historique d’entretien"
+            linkLabel: "Ouvrir l’historique d’entretien",
+            passProfile: true
           },
           {
             title: "Documents utiles",
@@ -1256,7 +1257,7 @@
           links.forEach(({ href, label }) => {
             const link = document.createElement("a");
             link.className = "doc-link";
-            link.href = href;
+            link.href = card.passProfile ? `${href}?profil=${encodeURIComponent(activeProfile)}` : href;
             if (!card.sameTab) {
               link.target = "_blank";
               link.rel = "noopener noreferrer";
