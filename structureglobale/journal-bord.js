@@ -1,5 +1,20 @@
 const SHARED_JOURNAL_PATH = "structureglobale/journal-bord.json";
 const SHARED_JOURNAL_AUTHORS = [...VOLUNTEERS, "Bruno", "Maxime"];
+const SHARED_JOURNAL_RETRY_DELAY = 15000;
+
+class SharedJournalReadError extends Error {}
+
+async function fetchSharedJournal(url, options) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  try {
+    const response = await fetch(url, { ...options, signal: controller.signal });
+    const data = response.ok ? await response.json() : null;
+    return { response, data };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
 
 function validateSharedJournal(data) {
   const validMessage = (message) => message &&
@@ -29,17 +44,30 @@ async function readSharedJournal(token) {
     "X-GitHub-Api-Version": "2022-11-28",
     ...(token ? { Authorization: `Bearer ${token}` } : {})
   };
-  const response = await fetch(url, { headers, cache: "no-store" });
+  let response, file;
+  try {
+    ({ response, data: file } = await fetchSharedJournal(url, { headers, cache: "no-store" }));
+  } catch (error) {
+    if (error.name !== "TypeError" && error.name !== "AbortError") throw error;
+    throw new SharedJournalReadError("Connexion au journal GitHub impossible.", { cause: error });
+  }
   if (response.status === 404) return { topics: [], sha: null };
-  if (!response.ok) throw new Error(`Impossible de charger le journal GitHub (${response.status}).`);
-  const file = await response.json();
-  if (typeof file.sha !== "string" || typeof file.content !== "string") {
+  if (!response.ok) throw new SharedJournalReadError(`Impossible de charger le journal GitHub (${response.status}).`);
+  if (!file || typeof file.sha !== "string" || typeof file.content !== "string") {
     throw new Error("Le contenu du journal reçu de GitHub est invalide.");
   }
   return {
     topics: validateSharedJournal(JSON.parse(base64ToUtf8(file.content.replace(/\n/g, "")))),
     sha: file.sha
   };
+}
+
+async function readPublishedJournal() {
+  const url = new URL("journal-bord.json", document.baseURI);
+  url.searchParams.set("actualisation", Date.now().toString());
+  const { response, data } = await fetchSharedJournal(url, { cache: "no-store" });
+  if (!response.ok) throw new Error(`Impossible de charger le journal publié (${response.status}).`);
+  return validateSharedJournal(data);
 }
 
 async function writeSharedJournal(token, topics, sha) {
@@ -106,6 +134,7 @@ function renderSharedJournal(container) {
 
   let topics = [];
   let busy = false;
+  let retryTimer = null;
 
   function setStatus(message, type = "") {
     status.className = `journal-status${type ? ` ${type}` : ""}`;
@@ -239,23 +268,47 @@ function renderSharedJournal(container) {
   }
 
   async function refresh() {
-    if (busy) return;
+    if (busy) {
+      scheduleRetry();
+      return;
+    }
+    clearTimeout(retryTimer);
+    retryTimer = null;
     busy = true;
     newButton.disabled = true;
     refreshButton.disabled = true;
     setStatus("Chargement du journal…");
     try {
-      const result = await readSharedJournal(getToken());
-      topics = result.topics;
+      try {
+        const result = await readSharedJournal(getToken());
+        topics = result.topics;
+        setStatus("");
+      } catch (error) {
+        if (!(error instanceof SharedJournalReadError)) throw error;
+        console.warn("Lecture GitHub du journal impossible ; utilisation de la version publiée.", error);
+        topics = await readPublishedJournal();
+        setStatus("Version publiée affichée : elle peut avoir quelques minutes de retard. Nouvelle tentative automatique…");
+        scheduleRetry();
+      }
       renderTopics();
       newButton.disabled = false;
-      setStatus("");
     } catch (error) {
-      setStatus(error.message, "error");
+      console.error("Chargement du journal impossible.", error);
+      const detail = error instanceof TypeError ? "" : ` ${error.message}`;
+      setStatus(`Impossible de charger le journal.${detail} Nouvelle tentative automatique…`, "error");
+      scheduleRetry();
     } finally {
       busy = false;
       refreshButton.disabled = false;
     }
+  }
+
+  function scheduleRetry() {
+    if (retryTimer !== null) return;
+    retryTimer = setTimeout(() => {
+      retryTimer = null;
+      if (section.isConnected) refresh();
+    }, SHARED_JOURNAL_RETRY_DELAY);
   }
 
   function showForm(mode, topicId = null, original = null) {

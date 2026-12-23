@@ -33,6 +33,10 @@ Depuis le portail, le président peut ajouter des liens PDF aux sections « Réu
 
 Le « Journal de bord » est accessible à tous les profils : chacun peut créer un sujet ou y répondre en choisissant son prénom. L’heure est enregistrée automatiquement. Chaque rédacteur doit disposer de son propre jeton GitHub autorisé à écrire dans le dépôt ; le premier enregistrement crée `structureglobale/journal-bord.json`. L’interface réserve la modification des messages au président, mais cette restriction n’est pas sécurisée : toute personne disposant d’un jeton d’écriture peut modifier les fichiers du dépôt, y compris les messages. Ne partagez pas les jetons et ne publiez aucune information confidentielle ou personnelle.
 
+Si l’API GitHub est momentanément inaccessible, le journal affiche la dernière version publiée du site, qui peut être en retard, et réessaie automatiquement. Les modifications restent soumises à une lecture préalable de la version courante sur GitHub.
+
+L’historique d’entretien de la salle est accessible depuis l’espace coachs aux profils président et coach. Les nouvelles actions sont enregistrées uniquement dans le navigateur et sur l’appareil utilisés ; elles ne sont pas synchronisées entre utilisateurs. La page permet de les exporter et de les importer.
+
 Les espaces affichent la date de leur dernière mise à jour. Les ajouts faits depuis le portail mettent cette date à jour directement; les changements poussés sur GitHub sont suivis par l’action `.github/workflows/update-space-dates.yml`, qui nécessite l’autorisation `contents: write` pour le dépôt.
 
 Le portail statique masque certains contenus selon le profil, mais cette vérification dans le navigateur ne constitue pas une protection réelle. Toute donnée ou tout document publié sur un site public reste accessible par son URL directe.
