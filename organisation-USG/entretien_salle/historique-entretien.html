@@ -14,6 +14,7 @@
 .stat,.controls,.notice,.month{background:var(--paper);border:1px solid var(--line);border-radius:14px}.stat{padding:18px 22px;box-shadow:0 8px 26px #173a3510}
 .stat strong{display:block;font-size:27px;line-height:1.2;color:var(--teal)}.stat span{color:var(--muted);font-size:13px}
 .notice{padding:18px 22px;margin-top:16px;background:#fffcf2;border-color:#efdfb5}.notice strong{color:#76551a}.notice p{margin:4px 0 0;color:#685d46;font-size:13px}
+.panel-toggle{margin-top:12px;padding:4px 9px;font-size:12px}
 .controls{padding:18px 20px;margin-top:16px;display:grid;grid-template-columns:2fr repeat(3,1fr);gap:12px;align-items:end}
 label{display:block;font-size:12px;font-weight:700;color:#455a70}input,select,textarea{margin-top:5px;width:100%;height:42px;padding:0 11px;border:1px solid #cbd6e1;border-radius:8px;background:#fff;color:var(--ink);font:inherit}
 textarea{height:90px;padding:10px 11px;resize:vertical}input:focus,select:focus,textarea:focus,button:focus{outline:2px solid #78b9ee;outline-offset:1px}.result{margin:18px 2px 8px;color:#fff;font-size:13px}
@@ -26,15 +27,16 @@ td small{display:block;color:var(--muted);margin-top:2px}.description{white-spac
 .badge{display:block;width:max-content;max-width:100%;margin-top:5px;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700}.warning{background:#fff0cd;color:#855a12}.repeated{background:#edf1f7;color:#52637d}
 .footer{margin:24px 2px;color:#fff;font-size:12px}.empty{padding:28px;text-align:center;color:#fff}[hidden]{display:none!important}
 @media(max-width:720px){.hero{padding:34px 18px 65px}.hero-layout{grid-template-columns:minmax(0,1fr) auto;gap:12px}.hero-copy{grid-column:1;grid-row:1 / span 2}.hero-logo{grid-column:2;grid-row:2;width:80px;justify-self:end}.close-page{grid-column:2;grid-row:1}.content{padding:0 14px}.summary{gap:7px}.stat{padding:14px 10px}.stat strong{font-size:22px}.controls{grid-template-columns:1fr 1fr}.controls label:first-child{grid-column:1/-1}.entry-grid{grid-template-columns:1fr 1fr}.month-heading{padding:16px} }
-@media print{body{background:white}.hero{padding:12px 0;color:#111;background:white}.hero p,.hero .eyebrow,.result,.footer,.empty{color:#333}.content{margin:0;padding:0}.controls,.entry-panel,.close-page,.hero .close-hint{display:none}.stat,.notice,.month{box-shadow:none}.month{break-inside:avoid}.table-wrap{overflow:visible}table{min-width:0;font-size:10px}th,td{padding:6px}}
+@media print{body{background:white}.hero{padding:12px 0;color:#111;background:white}.hero p,.hero .eyebrow,.result,.footer,.empty{color:#333}.content{margin:0;padding:0}.controls,.entry-panel,.panel-toggle,.close-page,.hero .close-hint{display:none}.stat,.notice,.month{box-shadow:none}.month{break-inside:avoid}.table-wrap{overflow:visible}table{min-width:0;font-size:10px}th,td{padding:6px}}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap"><div class="hero-layout"><div class="hero-copy"><span class="eyebrow">REGISTRE D’ENTRETIEN</span><h1>Entretien des agrés</h1><p>Une lecture des saisies du planning de nettoyage et d’entretien, feuille par feuille.</p></div><img class="hero-logo" src="../../structureglobale/logo-association.png" alt="Logo de l’association USG Musculation"><button class="close-page" id="close-page" type="button">Fermer cet onglet</button></div><p class="close-hint" id="close-hint" role="status" hidden>Si l’onglet ne se ferme pas automatiquement, fermez-le avec la croix du navigateur.</p></div></header>
 <main class="wrap content">
 <div class="summary"><div class="stat"><strong>16</strong><span>feuilles mensuelles</span></div><div class="stat"><strong>267</strong><span>saisies reprises</span></div><div class="stat"><strong>31</strong><span>saisies avec date à vérifier</span></div></div>
-<aside class="notice"><strong>Comment lire cet historique</strong><p>Les saisies sont reproduites par feuille d’origine, y compris les feuilles masquées, les indications « férié » et les champs incomplets. Une semaine peut apparaître dans plusieurs feuilles ou plusieurs fois dans une feuille : les saisies identiques datées sont signalées, mais conservées. Le total compte donc des saisies, pas des interventions uniques. Les cellules vides ne prouvent pas qu’aucun nettoyage n’a eu lieu.</p><p>Les dates et jours sont ceux du classeur, sans correction : certaines dates sont absentes ou incompatibles avec le jour indiqué, notamment dans les feuilles de janvier et février 2026.</p></aside>
-<section class="entry-panel" aria-labelledby="shared-heading">
+<button class="panel-toggle" id="panel-toggle" type="button" aria-expanded="true" aria-controls="history-notice shared-panel local-panel" hidden>▴ Replier les encarts</button>
+<aside class="notice" id="history-notice"><strong>Comment lire cet historique</strong><p>Les saisies sont reproduites par feuille d’origine, y compris les feuilles masquées, les indications « férié » et les champs incomplets. Une semaine peut apparaître dans plusieurs feuilles ou plusieurs fois dans une feuille : les saisies identiques datées sont signalées, mais conservées. Le total compte donc des saisies, pas des interventions uniques. Les cellules vides ne prouvent pas qu’aucun nettoyage n’a eu lieu.</p><p>Les dates et jours sont ceux du classeur, sans correction : certaines dates sont absentes ou incompatibles avec le jour indiqué, notamment dans les feuilles de janvier et février 2026.</p></aside>
+<section class="entry-panel" id="shared-panel" aria-labelledby="shared-heading">
 <h2 id="shared-heading">Historique partagé</h2>
 <p>Les actions partagées sont visibles par le président et les coachs. Les données enregistrées dans le dépôt sont publiques.</p>
 <button type="button" id="refresh-shared">Actualiser l’historique partagé</button>
@@ -57,7 +59,7 @@ td small{display:block;color:var(--muted);margin-top:2px}.description{white-spac
 <label class="wide">Actions réalisées<textarea id="entry-task" placeholder="Décrivez les actions menées…" required></textarea></label>
 </div><div class="actions"><button type="submit" class="primary" id="save-action" disabled>Enregistrer l’action</button></div></form>
 <div class="status" id="entry-status" role="status" aria-live="polite"></div></section>
-<section class="entry-panel" aria-labelledby="local-heading">
+<section class="entry-panel" id="local-panel" aria-labelledby="local-heading">
 <h2 id="local-heading">Anciennes actions locales</h2><p>Ces actions ne sont visibles que dans ce navigateur. Les coachs peuvent les transférer vers l’historique partagé. Pour transférer celles d’un autre appareil, exportez-les depuis cet appareil puis importez la sauvegarde ici.</p>
 <div class="actions"><button type="button" id="export">Exporter les actions locales</button><label class="file-button" id="import-label" for="import">Importer une sauvegarde locale<input type="file" id="import" accept=".json,application/json"></label><button type="button" id="transfer-local" hidden disabled>Partager les actions locales</button></div>
 <div class="status" id="status" role="status" aria-live="polite"></div></section>
@@ -75,6 +77,15 @@ td small{display:block;color:var(--muted);margin-top:2px}.description{white-spac
 <script src="excel-import.js"></script>
 <script src="shared-history.js?v=20261223-2"></script>
 <script>
+  const panelToggle = document.getElementById('panel-toggle');
+  const collapsiblePanels = ['history-notice', 'shared-panel', 'local-panel'].map(id => document.getElementById(id));
+  panelToggle.addEventListener('click', () => {
+    const expanded = panelToggle.getAttribute('aria-expanded') === 'true';
+    collapsiblePanels.forEach(panel => { panel.hidden = expanded; });
+    panelToggle.setAttribute('aria-expanded', String(!expanded));
+    panelToggle.textContent = expanded ? '▾ Déplier les encarts' : '▴ Replier les encarts';
+  });
+  panelToggle.hidden = false;
 (() => {
   document.getElementById('close-page').addEventListener('click', () => {
     window.close();
