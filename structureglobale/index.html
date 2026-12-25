@@ -371,17 +371,17 @@
         </select>
       </div>
 
-      <div id="password-field" class="field">
-        <label for="password">Mot de passe</label>
-        <input id="password" name="password" type="password" autocomplete="current-password">
-      </div>
-
       <div id="volunteer-field" class="field" hidden>
         <label for="volunteer-name">Prénom du bénévole</label>
         <select id="volunteer-name" name="volunteerName" required>
           <option value="" selected disabled>Choisir un prénom</option>
         </select>
-        <p class="hint">Aucun mot de passe n’est demandé pour cet espace.</p>
+        <p class="hint">Utilisez le mot de passe personnel communiqué par le président.</p>
+      </div>
+
+      <div class="field">
+        <label for="password">Mot de passe</label>
+        <input id="password" name="password" type="password" autocomplete="current-password">
       </div>
 
       <button class="primary-button" type="submit">Se connecter</button>
@@ -407,6 +407,9 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.js"
+    integrity="sha384-sddcMIX7Ar6auuLM3TihDPYO6uOeMYsjtmZKfi8V83eeqdFWdnpAtk90odEwbXjh"
+    crossorigin="anonymous"></script>
   <script>
     const profiles = {
       president: { label: "Président", password: "130816" },
@@ -598,16 +601,20 @@
     const loginScreen = document.querySelector("#login-screen");
     const loginForm = document.querySelector("#login-form");
     const profileSelect = document.querySelector("#profile");
-    const passwordField = document.querySelector("#password-field");
     const passwordInput = document.querySelector("#password");
     const volunteerField = document.querySelector("#volunteer-field");
     const volunteerName = document.querySelector("#volunteer-name");
     const loginError = document.querySelector("#login-error");
+    const loginButton = loginForm.querySelector('button[type="submit"]');
     const appShell = document.querySelector("#app-shell");
     const navigation = document.querySelector("#page-navigation");
     const pageContent = document.querySelector("#page-content");
     let activeProfile = null;
     let activePageId = "accueil";
+    let volunteerClient = null;
+    let volunteerOptionsRequest = 0;
+    const SUPABASE_URL = "https://zfhrvauwkmzpwpfwfdar.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_rzxPKk1xw4laEudNcKyyqw_HsmVF1Jd";
     const MANAGED_DOCUMENT_GROUPS = [
       "reunions",
       "ca",
@@ -988,34 +995,119 @@
       return `${day} ${monthLabels[month - 1]} ${year}`;
     }
 
-    function populateVolunteerOptions() {
-      const currentName = volunteerName.value;
-      volunteerName.replaceChildren();
+    function getVolunteerClient() {
+      if (!volunteerClient) {
+        if (!window.supabase) throw new Error("Le service de connexion est indisponible.");
+        volunteerClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+          auth: { persistSession: false, autoRefreshToken: true, detectSessionInUrl: false }
+        });
+      }
+      return volunteerClient;
+    }
 
+    async function populateVolunteerOptions() {
+      const requestId = ++volunteerOptionsRequest;
+      volunteerName.replaceChildren();
       const placeholder = document.createElement("option");
       placeholder.value = "";
       placeholder.disabled = true;
       placeholder.selected = true;
-      placeholder.textContent = VOLUNTEERS.length ? "Choisir un prénom" : "Aucun bénévole autorisé";
+      placeholder.textContent = "Chargement…";
       volunteerName.append(placeholder);
-
-      VOLUNTEERS.forEach((name) => {
-        const option = document.createElement("option");
-        option.value = name;
-        option.textContent = name;
-        volunteerName.append(option);
-      });
-
-      if (VOLUNTEERS.includes(currentName)) volunteerName.value = currentName;
+      volunteerName.disabled = true;
+      try {
+        const { data, error } = await getVolunteerClient().rpc("active_volunteer_names");
+        if (requestId !== volunteerOptionsRequest) return;
+        if (error || !Array.isArray(data) ||
+            !data.every((item) => typeof item.prenom === "string" && item.prenom.length > 0)) {
+          throw new Error("Impossible de charger la liste des bénévoles.");
+        }
+        placeholder.textContent = data.length ? "Choisir un prénom" : "Aucun bénévole autorisé";
+        data.forEach(({ prenom }) => {
+          const option = document.createElement("option");
+          option.value = prenom;
+          option.textContent = prenom;
+          volunteerName.append(option);
+        });
+        if (!data.length && profileSelect.value === "benevoles") {
+          loginError.textContent = "Aucun compte bénévole actif. Contactez le président.";
+        }
+      } catch (error) {
+        if (requestId !== volunteerOptionsRequest) return;
+        placeholder.textContent = "Liste indisponible";
+        if (profileSelect.value === "benevoles") loginError.textContent = error.message;
+      } finally {
+        if (requestId === volunteerOptionsRequest) volunteerName.disabled = false;
+      }
     }
 
     function updateLoginFields() {
       const isVolunteer = profileSelect.value === "benevoles";
-      passwordField.hidden = isVolunteer;
       volunteerField.hidden = !isVolunteer;
-      passwordInput.required = !isVolunteer;
-      volunteerName.required = isVolunteer && VOLUNTEERS.length > 0;
+      passwordInput.required = true;
+      volunteerName.required = isVolunteer;
       loginError.textContent = "";
+      if (isVolunteer) populateVolunteerOptions();
+      else volunteerOptionsRequest++;
+    }
+
+    function renderVolunteerPasswordPage() {
+      if (activeProfile !== "benevoles" || !volunteerClient) return;
+      activePageId = "password";
+      navigation.querySelectorAll("[aria-current]").forEach((item) => item.removeAttribute("aria-current"));
+      pageContent.replaceChildren();
+      const heading = document.createElement("h1");
+      heading.textContent = "Changer mon mot de passe";
+      const form = document.createElement("form");
+      form.className = "content-card";
+      const label = document.createElement("label");
+      label.htmlFor = "new-volunteer-password";
+      label.textContent = "Nouveau mot de passe (12 caractères minimum)";
+      const input = document.createElement("input");
+      input.id = "new-volunteer-password";
+      input.type = "password";
+      input.autocomplete = "new-password";
+      input.minLength = 12;
+      input.maxLength = 72;
+      input.required = true;
+      const confirmLabel = document.createElement("label");
+      confirmLabel.htmlFor = "confirm-volunteer-password";
+      confirmLabel.textContent = "Confirmer le nouveau mot de passe";
+      const confirmation = document.createElement("input");
+      confirmation.id = "confirm-volunteer-password";
+      confirmation.type = "password";
+      confirmation.autocomplete = "new-password";
+      confirmation.required = true;
+      const submit = document.createElement("button");
+      submit.type = "submit";
+      submit.className = "primary-button";
+      submit.textContent = "Enregistrer le mot de passe";
+      const message = document.createElement("p");
+      message.className = "error-message";
+      message.setAttribute("role", "status");
+      form.append(label, input, confirmLabel, confirmation, submit, message);
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (input.value !== confirmation.value) {
+          message.textContent = "Les mots de passe ne correspondent pas.";
+          return;
+        }
+        submit.disabled = true;
+        message.textContent = "";
+        try {
+          const { error } = await volunteerClient.auth.updateUser({ password: input.value });
+          if (error) throw error;
+          form.reset();
+          message.textContent = "Votre mot de passe a été modifié.";
+        } catch (error) {
+          console.error("Modification du mot de passe impossible.", error.message);
+          message.textContent = "Modification impossible. Reconnectez-vous ou contactez le président.";
+        } finally {
+          submit.disabled = false;
+        }
+      });
+      pageContent.append(heading, form);
+      pageContent.focus();
     }
 
     function renderVolunteerGuidelines() {
@@ -1108,6 +1200,14 @@
         button.addEventListener("click", () => renderPage(item.id));
         navigation.append(button);
       });
+      if (activeProfile === "benevoles") {
+        const passwordButton = document.createElement("button");
+        passwordButton.type = "button";
+        passwordButton.className = "nav-button";
+        passwordButton.textContent = "Changer mon mot de passe";
+        passwordButton.addEventListener("click", renderVolunteerPasswordPage);
+        navigation.append(passwordButton);
+      }
 
       pageContent.replaceChildren();
       const eyebrow = document.createElement("p");
@@ -1229,7 +1329,7 @@
               row.append(label, password, toggle);
               item.append(row);
             } else {
-              item.textContent = `${profile.label} — connexion avec le prénom saisi, sans mot de passe`;
+              item.textContent = `${profile.label} — connexion avec un mot de passe personnel`;
             }
             list.append(item);
           });
@@ -1332,20 +1432,47 @@
 
     profileSelect.addEventListener("change", updateLoginFields);
 
-    loginForm.addEventListener("submit", (event) => {
+    loginForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       const selectedProfile = profileSelect.value;
       const profile = profiles[selectedProfile];
 
       if (selectedProfile === "benevoles") {
-        if (!VOLUNTEERS.length) {
-          loginError.textContent = "Aucun bénévole n’est autorisé. Contactez le président.";
-          return;
-        }
-        if (!VOLUNTEERS.includes(volunteerName.value)) {
+        if (!volunteerName.value) {
           loginError.textContent = "Veuillez renseigner votre prénom.";
           volunteerName.focus();
           return;
+        }
+        loginButton.disabled = true;
+        profileSelect.disabled = true;
+        volunteerName.disabled = true;
+        loginError.textContent = "";
+        try {
+          const client = getVolunteerClient();
+          const { data, error } = await client.functions.invoke("volunteer-login", {
+            body: { name: volunteerName.value, password: passwordInput.value }
+          });
+          if (error) {
+            const status = error.context instanceof Response ? error.context.status : 0;
+            if (status === 401) throw new Error("Prénom ou mot de passe incorrect.");
+            if (status === 429) throw new Error("Trop de tentatives. Réessayez plus tard.");
+            throw new Error("Connexion momentanément indisponible. Contactez le président.");
+          }
+          if (!data || typeof data.access_token !== "string" || typeof data.refresh_token !== "string") {
+            throw new Error("Réponse de connexion invalide. Contactez le président.");
+          }
+          const { error: sessionError } = await client.auth.setSession({
+            access_token: data.access_token,
+            refresh_token: data.refresh_token
+          });
+          if (sessionError) throw new Error("Impossible d’établir la session. Réessayez.");
+        } catch (error) {
+          loginError.textContent = error.message;
+          return;
+        } finally {
+          loginButton.disabled = false;
+          profileSelect.disabled = false;
+          volunteerName.disabled = false;
         }
       } else if (passwordInput.value !== profile.password) {
         loginError.textContent = "Mot de passe incorrect.";
@@ -1360,12 +1487,27 @@
         ? `${profile.label} — ${volunteerName.value.trim()}`
         : profile.label;
       document.querySelector("#session-label").textContent = identity;
+      passwordInput.value = "";
       loginScreen.hidden = true;
       appShell.hidden = false;
       renderPage("accueil");
     });
 
-    document.querySelector("#logout-button").addEventListener("click", () => {
+    document.querySelector("#logout-button").addEventListener("click", async (event) => {
+      if (activeProfile === "benevoles" && volunteerClient) {
+        const button = event.currentTarget;
+        button.disabled = true;
+        try {
+          const { error } = await volunteerClient.auth.signOut();
+          if (error) throw error;
+        } catch (error) {
+          console.error("Déconnexion Supabase impossible.", error.message);
+          alert("Déconnexion impossible. Vérifiez votre connexion et réessayez.");
+          return;
+        } finally {
+          button.disabled = false;
+        }
+      }
       activeProfile = null;
       sessionStorage.removeItem("muscu-active-profile");
       localStorage.removeItem("muscu-active-profile");
@@ -1380,7 +1522,6 @@
       renderPage("accueil");
     });
 
-    populateVolunteerOptions();
     updateLoginFields();
 
     const returnPage = new URLSearchParams(window.location.search).get("retour");

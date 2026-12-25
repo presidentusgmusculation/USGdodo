@@ -1,0 +1,2 @@
+[functions.volunteer-login]
+verify_jwt = false
