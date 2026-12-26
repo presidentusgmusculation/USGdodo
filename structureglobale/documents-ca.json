@@ -6,12 +6,17 @@
     }
   ],
   "ca": [],
-  "benevoleDocumentsUtiles": [],
+  "benevoleDocumentsUtiles": [
+    {
+      "title": "main courante",
+      "file": "procedure clefs salle.pdf"
+    }
+  ],
   "coachDocumentsUtiles": [],
   "coachDocumentsCadres": [],
   "coachDocuments": [],
   "lastUpdated": {
-    "benevoles": null,
+    "benevoles": "2026-12-26T06:56:57.421Z",
     "coachs": null,
     "ca": "2026-12-14T11:29:31.275Z",
     "administration": null
